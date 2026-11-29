@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -11,7 +12,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import AdminTextileBand from "@/components/admin/AdminTextileBand";
-import CaceEmblem from "@/components/admin/CaceEmblem";
 import { getAdminCompany } from "@/config/adminCompanies";
 import { requireAdminPage } from "@/lib/adminPageAuth";
 
@@ -80,11 +80,15 @@ export default async function CaceAdministrationPage() {
 
           <div className="relative flex min-h-[300px] items-center justify-center border-t border-white/12 bg-[#F4F1EA] px-8 py-10 lg:min-h-full lg:border-l lg:border-t-0">
             <AdminTextileBand vertical className="absolute inset-y-0 left-0 hidden w-3 lg:flex" />
-            <div className="w-full max-w-[270px] border border-[#D4C7B1] bg-white p-6 shadow-[0_16px_34px_rgba(13,42,53,0.14)]">
-              <CaceEmblem
-                className="mx-auto size-52"
+            <div className="w-full max-w-[270px] border border-[#D4C7B1] bg-white p-4 shadow-[0_16px_34px_rgba(13,42,53,0.14)]">
+              <Image
+                src="/assets/cace-logo-oficial.png"
+                alt="Logotipo completo de CACE L&G S.A.S."
+                width={640}
+                height={640}
                 preload
-                sizes="208px"
+                sizes="(max-width: 1024px) 270px, 270px"
+                className="h-auto w-full object-contain"
               />
             </div>
           </div>

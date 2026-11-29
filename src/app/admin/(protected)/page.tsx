@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, PencilLine, ShieldCheck } from "lucide-react";
 import AdminTextileBand from "@/components/admin/AdminTextileBand";
-import CaceEmblem from "@/components/admin/CaceEmblem";
 import { ADMIN_COMPANIES } from "@/config/adminCompanies";
 import { requireAdminPage } from "@/lib/adminPageAuth";
 
@@ -85,7 +84,14 @@ export default async function AdminCompaniesPage() {
               <div className="mt-2 flex items-start justify-between gap-4">
                 {company.slug === "cace-lg" ? (
                   <span className="flex h-24 w-32 shrink-0 items-center justify-center border border-[#BFC2BE] bg-white p-1 shadow-[0_6px_18px_rgba(13,42,53,0.06)]">
-                    <CaceEmblem className="size-20" sizes="80px" />
+                    <Image
+                      src="/assets/cace-logo-oficial.png"
+                      alt="Logotipo completo de CACE L&G S.A.S."
+                      width={640}
+                      height={640}
+                      sizes="128px"
+                      className="size-full object-contain"
+                    />
                   </span>
                 ) : (
                   <span className="flex h-24 w-32 shrink-0 items-center justify-center border border-[#BFC2BE] bg-white p-1 shadow-[0_6px_18px_rgba(13,42,53,0.06)]">
