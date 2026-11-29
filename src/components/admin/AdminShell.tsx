@@ -35,13 +35,13 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   return (
     <div className="min-h-dvh bg-[#F4F1EA] text-[#132E38]">
       <div className="relative flex items-center gap-3 border-b border-[#C8BFAE] bg-[#0C2A35] px-4 py-3 text-[#F8F3E8] lg:hidden">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-black/35">
+        <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
           <Image
-            src="/guatilla-emblem.webp"
-            alt=""
-            width={36}
-            height={36}
-            className="size-9 object-contain"
+            src="/guatilla-logo-oficial.webp"
+            alt="Kaffe Guatilla"
+            width={40}
+            height={40}
+            className="size-full object-contain"
           />
         </span>
         <div>
@@ -58,14 +58,14 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           <AdminTextileBand vertical className="absolute inset-y-0 right-0 hidden w-2 lg:flex" />
           <div className="hidden border-b border-[#F8F3E8]/12 px-6 py-6 lg:block">
             <div className="flex items-center gap-4">
-              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-black/30 ring-1 ring-white/10">
+              <span className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/10">
                 <Image
-                  src="/guatilla-emblem.webp"
-                  alt="Emblema multicolor de Guatilla"
-                  width={58}
-                  height={58}
+                  src="/guatilla-logo-oficial.webp"
+                  alt="Logotipo oficial de Kaffe Guatilla"
+                  width={64}
+                  height={64}
                   priority
-                  className="size-[58px] object-contain"
+                  className="size-full object-contain"
                 />
               </span>
               <div>

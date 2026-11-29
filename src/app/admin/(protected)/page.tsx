@@ -243,8 +243,8 @@ export default async function AdminDashboardPage() {
 
           <div className="relative flex min-h-[240px] items-center justify-center border-t border-white/12 bg-[#10252C] px-10 py-8 lg:min-h-full lg:border-l lg:border-t-0">
             <AdminTextileBand vertical className="absolute inset-y-0 left-0 w-3" />
-            <div className="relative flex size-52 items-center justify-center rounded-full border border-white/15 bg-black/15 sm:size-60">
-              <Image src="/guatilla-emblem.webp" alt="Emblema multicolor de Guatilla" width={250} height={250} priority className="size-44 object-contain sm:size-52" />
+            <div className="relative flex size-52 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-white sm:size-60">
+              <Image src="/guatilla-logo-oficial.webp" alt="Logotipo oficial a color de Kaffe Guatilla" width={250} height={250} priority className="size-full object-contain" />
             </div>
           </div>
         </div>
