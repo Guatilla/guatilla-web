@@ -41,10 +41,10 @@ export default function AdminLoginForm() {
           Área protegida
         </p>
         <h1 className="mt-3 font-heading text-3xl font-extrabold italic">
-          Administración Guatilla
+          Administración Café Guatilla
         </h1>
         <p className="mt-3 text-sm leading-6 text-[#FFF7EF]/75">
-          Usa la contraseña administrativa existente para gestionar el catálogo y la trazabilidad.
+          Usa la contraseña administrativa existente para gestionar las empresas y sus operaciones.
         </p>
 
         <label className="mt-7 block font-mono text-[10px] font-bold uppercase tracking-[0.1em]">

@@ -5,7 +5,7 @@ import AdminTextileBand from "@/components/admin/AdminTextileBand";
 import { requireAdminPage } from "@/lib/adminPageAuth";
 
 export const metadata: Metadata = {
-  title: "Cargas de prueba | Administración Guatilla",
+  title: "Cargas de prueba | Café Guatilla",
   robots: { index: false, follow: false },
 };
 

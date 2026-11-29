@@ -5,7 +5,7 @@ import { getAdminPayments } from "@/lib/adminCommerce";
 import { requireAdminPage } from "@/lib/adminPageAuth";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Pagos Vipps — administración | Kaffe Guatilla", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Pagos Vipps — administración | Café Guatilla", robots: { index: false, follow: false } };
 
 function scalar(value: string | string[] | undefined) { return typeof value === "string" ? value : ""; }
 function formatOre(ore: number) { return new Intl.NumberFormat("nb-NO", { style: "currency", currency: "NOK" }).format(ore / 100); }

@@ -7,7 +7,7 @@ import { ADMIN_COMPANIES } from "@/config/adminCompanies";
 import { requireAdminPage } from "@/lib/adminPageAuth";
 
 export const metadata: Metadata = {
-  title: "Guatilla | Administración",
+  title: "Café Guatilla | Administración",
   robots: { index: false, follow: false },
 };
 
@@ -22,9 +22,9 @@ export default async function AdminCompaniesPage() {
             <span className="inline-flex border border-white/25 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#E5D1AC]">
               Administración empresarial
             </span>
-            <p className="mt-8 font-brand text-2xl text-[#DAB98A]">Kaffe Guatilla</p>
+            <p className="mt-8 font-brand text-2xl text-[#DAB98A]">Portal empresarial</p>
             <h1 className="mt-3 font-heading text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-              Guatilla
+              Café Guatilla
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">
               Selecciona la empresa que vas a administrar. Cada espacio conserva sus propios proyectos, datos, permisos y actividades.
@@ -46,7 +46,7 @@ export default async function AdminCompaniesPage() {
             <div className="relative flex size-52 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-white sm:size-60">
               <Image
                 src="/guatilla-logo-oficial.webp"
-                alt="Logotipo oficial a color de Kaffe Guatilla"
+                alt="Marca Café Guatilla"
                 width={250}
                 height={250}
                 priority

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   Boxes,
+  Building2,
   CircleDollarSign,
   ClipboardCheck,
   CloudCog,
@@ -23,7 +23,7 @@ import type { AdminSummary } from "@/types/catalog";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Guatilla AS | Administración Guatilla",
+  title: "Guatilla AS | Café Guatilla",
   robots: { index: false, follow: false },
 };
 
@@ -218,7 +218,7 @@ export default async function AdminDashboardPage() {
           <div className="px-6 py-9 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
             <div className="flex flex-wrap items-center gap-2">
               <span className="border border-white/25 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#E5D1AC]">
-                Guatilla · Empresa
+                Café Guatilla · Empresa
               </span>
               <span className="inline-flex items-center gap-2 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/65">
                 <span className={`size-2 rounded-full ${unavailable ? "bg-[#B94D30]" : "bg-[#78947F]"}`} />
@@ -244,10 +244,13 @@ export default async function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="relative flex min-h-[240px] items-center justify-center border-t border-white/12 bg-[#10252C] px-10 py-8 lg:min-h-full lg:border-l lg:border-t-0">
+          <div className="relative flex min-h-[240px] items-center justify-center border-t border-white/12 bg-[#10252C] px-8 py-8 lg:min-h-full lg:border-l lg:border-t-0">
             <AdminTextileBand vertical className="absolute inset-y-0 left-0 w-3" />
-            <div className="relative flex size-52 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-white sm:size-60">
-              <Image src="/guatilla-logo-oficial.webp" alt="Logotipo oficial a color de Kaffe Guatilla" width={250} height={250} priority className="size-full object-contain" />
+            <div className="w-full max-w-[280px] border border-white/20 bg-white/5 p-7 text-center shadow-[0_16px_34px_rgba(0,0,0,0.16)]">
+              <Building2 className="mx-auto size-12 text-[#DAB98A]" aria-hidden="true" />
+              <p className="mt-6 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-white/55">Empresa operativa</p>
+              <p className="mt-3 font-heading text-3xl font-extrabold text-white">Guatilla AS</p>
+              <p className="mt-2 text-sm text-white/60">Stavanger · Noruega</p>
             </div>
           </div>
         </div>

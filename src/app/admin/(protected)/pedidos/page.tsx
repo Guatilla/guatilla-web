@@ -4,7 +4,7 @@ import { getAdminOrders } from "@/lib/adminCommerce";
 import { requireAdminPage } from "@/lib/adminPageAuth";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Pedidos — administración | Kaffe Guatilla", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Pedidos — administración | Café Guatilla", robots: { index: false, follow: false } };
 
 const ORDER_STATUSES = ["", "DRAFT", "CONFIRMED", "CANCELLED", "COMPLETED"];
 const PAYMENT_STATUSES = ["", "NOT_REQUESTED", "REQUESTED", "PAID", "PARTIAL", "REFUNDED", "FAILED", "REVIEW_REQUIRED"];

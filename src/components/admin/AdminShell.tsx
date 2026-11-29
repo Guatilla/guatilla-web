@@ -41,14 +41,14 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
           <Image
             src="/guatilla-logo-oficial.webp"
-            alt="Kaffe Guatilla"
+            alt="Café Guatilla"
             width={40}
             height={40}
             className="size-full object-contain"
           />
         </span>
         <div>
-          <p className="font-brand text-lg leading-none">Guatilla</p>
+          <p className="font-brand text-lg leading-none">Café Guatilla</p>
           <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#FFF7EF]/60">
             Administración
           </p>
@@ -64,7 +64,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <span className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/10">
                 <Image
                   src="/guatilla-logo-oficial.webp"
-                  alt="Logotipo oficial de Kaffe Guatilla"
+                  alt="Marca Café Guatilla"
                   width={64}
                   height={64}
                   priority
@@ -72,7 +72,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 />
               </span>
               <div>
-                <p className="font-brand text-2xl leading-none text-[#DFC18C]">Guatilla</p>
+                <p className="font-brand text-2xl leading-none text-[#DFC18C]">Café Guatilla</p>
                 <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[#FFF7EF]/55">
                   Administración
                 </p>

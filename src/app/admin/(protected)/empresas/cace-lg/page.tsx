@@ -16,7 +16,7 @@ import { getAdminCompany } from "@/config/adminCompanies";
 import { requireAdminPage } from "@/lib/adminPageAuth";
 
 export const metadata: Metadata = {
-  title: "CACE L&G S.A.S. | Administración Guatilla",
+  title: "CACE L&G S.A.S. | Café Guatilla",
   robots: { index: false, follow: false },
 };
 
@@ -62,7 +62,7 @@ export default async function CaceAdministrationPage() {
           <div className="px-6 py-9 pb-14 sm:px-10 sm:py-12 sm:pb-16 lg:px-12 lg:py-14 lg:pb-16">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <span className="border border-white/25 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#E5D1AC]">
-                Guatilla · Empresa
+                Café Guatilla · Empresa
               </span>
               <Link href="/admin" className="inline-flex items-center gap-2 border border-white/30 px-4 py-3 font-mono text-[9px] font-bold uppercase tracking-[0.11em] text-white no-underline hover:bg-white/10">
                 <ArrowLeft className="size-4" aria-hidden="true" />
