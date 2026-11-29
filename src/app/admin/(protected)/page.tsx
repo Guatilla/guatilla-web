@@ -10,13 +10,12 @@ import {
   Headphones,
   MessageSquareText,
   PackageCheck,
-  Radio,
   ScanLine,
   ShieldCheck,
-  Sparkles,
   Store,
   type LucideIcon,
 } from "lucide-react";
+import AdminTextileBand from "@/components/admin/AdminTextileBand";
 import { requireAdminPage } from "@/lib/adminPageAuth";
 import { getAdminSummary } from "@/lib/catalog";
 import type { AdminSummary } from "@/types/catalog";
@@ -52,24 +51,24 @@ type AgentArea = {
 
 const AGENT_TONES: Record<AgentTone, { card: string; badge: string; dot: string }> = {
   clear: {
-    card: "bg-[#EEF1DF]",
-    badge: "bg-[#D9E2BD] text-[#34412D]",
-    dot: "bg-[#5C7148]",
+    card: "border-[#C8C1B5] bg-white",
+    badge: "bg-[#E8ECE8] text-[#31483B]",
+    dot: "bg-[#567261]",
   },
   attention: {
-    card: "bg-[#FFF0D2]",
-    badge: "bg-[#FFD88A] text-[#5B3411]",
-    dot: "bg-[#E8862A]",
+    card: "border-[#C8C1B5] bg-white",
+    badge: "bg-[#F1E2D8] text-[#713620]",
+    dot: "bg-[#B94D30]",
   },
   available: {
-    card: "bg-[#DCEBE7]",
-    badge: "bg-[#BBDAD1] text-[#173C3C]",
-    dot: "bg-[#1F6A64]",
+    card: "border-[#C8C1B5] bg-white",
+    badge: "bg-[#DCE7E8] text-[#173C46]",
+    dot: "bg-[#2D6970]",
   },
   pending: {
-    card: "bg-[#F3E9DF]",
-    badge: "bg-[#E2D2C3] text-[#5A4638]",
-    dot: "bg-[#8D7563]",
+    card: "border-[#C8C1B5] bg-[#F7F4EE]",
+    badge: "bg-[#E5E1D9] text-[#555752]",
+    dot: "bg-[#7B7E79]",
   },
 };
 
@@ -89,25 +88,25 @@ export default async function AdminDashboardPage() {
   }
 
   const metrics = [
-    { label: "Pedidos nuevos", value: summary.newOrders, tone: "bg-[#F5B01B]", href: "/admin/pedidos?orderStatus=CONFIRMED&fulfillmentStatus=UNFULFILLED" },
-    { label: "Pagos pendientes", value: summary.pendingPayments, tone: "bg-[#F48116]", href: "/admin/pagos" },
-    { label: "Pagos para revisión", value: summary.reviewPayments, tone: "bg-[#C43D22] text-[#FFF7EF]", href: "/admin/pagos?status=REVIEW_REQUIRED" },
+    { label: "Pedidos nuevos", value: summary.newOrders, accent: "text-[#244F59]", href: "/admin/pedidos?orderStatus=CONFIRMED&fulfillmentStatus=UNFULFILLED" },
+    { label: "Pagos pendientes", value: summary.pendingPayments, accent: "text-[#71543B]", href: "/admin/pagos" },
+    { label: "Pagos para revisión", value: summary.reviewPayments, accent: "text-[#9B452D]", href: "/admin/pagos?status=REVIEW_REQUIRED" },
     {
       label: "Listos para preparar",
       value: summary.paidAwaitingPreparation,
-      tone: "bg-[#5C7148] text-[#FFF7EF]",
+      accent: "text-[#536B59]",
       href: "/admin/pedidos?paymentStatus=PAID&fulfillmentStatus=UNFULFILLED",
     },
     {
       label: "Pedidos en preparación",
       value: summary.preparingOrders,
-      tone: "bg-[#1F4B4B] text-[#FFF7EF]",
+      accent: "text-[#315E62]",
       href: "/admin/pedidos?fulfillmentStatus=PREPARING",
     },
     {
       label: "Productos con poco inventario",
       value: summary.lowInventoryProducts,
-      tone: "bg-[#A94B2F] text-[#FFF7EF]",
+      accent: "text-[#744936]",
       note: "5 unidades o menos",
       href: "/admin/catalogo",
     },
@@ -214,106 +213,78 @@ export default async function AdminDashboardPage() {
 
   return (
     <section className="pb-12">
-      <div className="relative overflow-hidden border-2 border-[#2E2018] bg-[#20150F] text-[#FFF7EF] shadow-[8px_8px_0_rgba(46,32,24,0.14)]">
-        <div className="absolute inset-y-0 right-0 hidden w-[42%] bg-[radial-gradient(circle_at_center,rgba(244,129,22,0.18),transparent_66%)] lg:block" />
-        <div className="relative grid items-center lg:grid-cols-[1.35fr_0.65fr]">
-          <div className="px-6 py-8 sm:px-9 sm:py-10 lg:px-12 lg:py-12">
+      <div className="relative overflow-hidden border border-[#283D43] bg-[#0D2A35] text-[#F5F0E7] shadow-[0_18px_45px_rgba(13,42,53,0.14)]">
+        <div className="grid lg:grid-cols-[1.48fr_0.52fr]">
+          <div className="px-6 py-9 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 bg-[#DAB084] px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#2E2018]">
-                <Sparkles className="size-3.5" aria-hidden="true" />
-                Administración inteligente
+              <span className="border border-white/25 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#E5D1AC]">
+                Administración Guatilla
               </span>
-              <span className="inline-flex items-center gap-2 border border-white/20 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/70">
-                <span className={`size-2 rounded-full ${unavailable ? "bg-[#D45A42]" : "bg-[#59B66B]"}`} />
+              <span className="inline-flex items-center gap-2 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/65">
+                <span className={`size-2 rounded-full ${unavailable ? "bg-[#B94D30]" : "bg-[#78947F]"}`} />
                 {unavailable ? "Datos no disponibles" : "Datos operativos conectados"}
               </span>
             </div>
-
-            <p className="mt-7 font-brand text-2xl text-[#DAB084]">Kaffe Guatilla</p>
-            <h1 className="mt-2 max-w-3xl font-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+            <p className="mt-8 font-brand text-xl text-[#DAB98A]">Kaffe Guatilla</p>
+            <h1 className="mt-3 max-w-3xl font-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
               Centro operativo
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-[#FFF7EF]/72 sm:text-lg">
-              La oficina digital para ver qué necesita la empresa, qué áreas están listas para recibir agentes y dónde hace falta intervenir.
+            <p className="mt-5 max-w-2xl text-base leading-7 text-white/68 sm:text-lg">
+              La oficina digital para supervisar la empresa, organizar a sus agentes y distinguir con claridad qué requiere atención.
             </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/admin/pedidos"
-                className="inline-flex items-center gap-2 bg-[#F5B01B] px-5 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#2E2018] no-underline transition-transform hover:-translate-y-0.5"
-              >
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/admin/pedidos" className="inline-flex items-center gap-2 bg-[#F0E4CE] px-5 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0D2A35] no-underline transition-colors hover:bg-white">
                 Ver trabajo operativo
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-              <span className="inline-flex items-center gap-2 border border-white/25 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-white/72">
-                <Radio className="size-4" aria-hidden="true" />
-                6 áreas supervisadas
-              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.13em] text-white/55">6 áreas supervisadas</span>
             </div>
           </div>
 
-          <div className="relative flex min-h-[250px] items-center justify-center border-t border-white/15 px-8 py-7 lg:min-h-full lg:border-l lg:border-t-0">
-            <div className="absolute size-56 rounded-full border border-[#F5B01B]/25 sm:size-64" />
-            <div className="absolute size-44 rounded-full border border-[#59B66B]/20 sm:size-52" />
-            <Image
-              src="/guatilla-emblem.webp"
-              alt="Emblema principal multicolor de Guatilla"
-              width={270}
-              height={270}
-              priority
-              className="relative size-52 object-contain drop-shadow-[0_18px_38px_rgba(0,0,0,0.36)] sm:size-60"
-            />
+          <div className="relative flex min-h-[240px] items-center justify-center border-t border-white/12 bg-[#10252C] px-10 py-8 lg:min-h-full lg:border-l lg:border-t-0">
+            <AdminTextileBand vertical className="absolute inset-y-0 left-0 w-3" />
+            <div className="relative flex size-52 items-center justify-center rounded-full border border-white/15 bg-black/15 sm:size-60">
+              <Image src="/guatilla-emblem.webp" alt="Emblema multicolor de Guatilla" width={250} height={250} priority className="size-44 object-contain sm:size-52" />
+            </div>
           </div>
         </div>
+        <AdminTextileBand className="h-4 sm:h-5" />
       </div>
 
       {unavailable && (
-        <p role="alert" className="mt-6 border-2 border-[#2E2018] bg-[#A94B2F] p-4 text-sm text-[#FFF7EF]">
+        <p role="alert" className="mt-6 border-l-4 border-[#B94D30] bg-[#EFE5DD] p-4 text-sm text-[#563223]">
           No se pudo consultar Cloud SQL. Los indicadores muestran “—” para no presentar ceros como si fueran datos reales.
         </p>
       )}
 
-      <div className="mt-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div className="mt-11 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#A94B2F]">
-            Empresa ahora
-          </p>
-          <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Señales operativas
-          </h2>
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#82533F]">Empresa ahora</p>
+          <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">Señales operativas</h2>
         </div>
-        <p className="max-w-md text-sm leading-6 text-[#4A382C]/70">
-          Valores calculados en el servidor a partir de los datos administrativos disponibles.
-        </p>
+        <p className="max-w-md text-sm leading-6 text-[#46555A]">Datos administrativos calculados en el servidor, sin actividad simulada.</p>
       </div>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {metrics.map((metric) => (
-          <Link href={metric.href} key={metric.label} className={`group border-2 border-[#2E2018] p-5 no-underline transition-transform hover:-translate-y-1 ${metric.tone}`}>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
-              {metric.label}
-            </p>
+          <Link href={metric.href} key={metric.label} className="group relative overflow-hidden border border-[#CBC4B8] bg-white p-5 no-underline shadow-[0_8px_24px_rgba(13,42,53,0.045)] transition-transform hover:-translate-y-1">
+            <AdminTextileBand className="absolute inset-x-0 top-0 h-1.5" />
+            <p className="mt-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#526168]">{metric.label}</p>
             <div className="mt-5 flex items-end justify-between gap-4">
-              <p className="font-heading text-5xl font-extrabold">{unavailable ? "—" : metric.value}</p>
-              <ArrowRight className="mb-2 size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <p className={`font-heading text-5xl font-extrabold ${metric.accent}`}>{unavailable ? "—" : metric.value}</p>
+              <ArrowRight className="mb-2 size-5 text-[#53656B] transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </div>
-            {metric.note && <p className="mt-2 text-xs opacity-75">{metric.note}</p>}
+            {metric.note && <p className="mt-2 text-xs text-[#68757A]">{metric.note}</p>}
           </Link>
         ))}
       </div>
 
       <div className="mt-14 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1F6A64]">
-            Oficinas digitales
-          </p>
-          <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Áreas de los agentes
-          </h2>
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#315E62]">Oficinas digitales</p>
+          <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">Áreas de los agentes</h2>
         </div>
-        <p className="max-w-md text-sm leading-6 text-[#4A382C]/70">
-          “Trabajo detectado” significa que existen datos que requieren atención; no afirma que un agente ya los haya ejecutado.
-        </p>
+        <p className="max-w-md text-sm leading-6 text-[#46555A]">“Trabajo detectado” señala datos por atender; no afirma que un agente ya haya actuado.</p>
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -321,33 +292,19 @@ export default async function AdminDashboardPage() {
           const tone = AGENT_TONES[area.tone];
           const Icon = area.icon;
           return (
-            <article key={area.name} className={`flex min-h-[270px] flex-col border-2 border-[#2E2018] p-5 ${tone.card}`}>
-              <div className="flex items-start justify-between gap-4">
-                <span className="flex size-12 items-center justify-center border-2 border-[#2E2018] bg-[#FFF7EF]">
-                  <Icon className="size-6" aria-hidden="true" />
-                </span>
-                <span className={`inline-flex items-center gap-2 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] ${tone.badge}`}>
-                  <span className={`size-2 rounded-full ${tone.dot}`} />
-                  {area.status}
-                </span>
+            <article key={area.name} className={`relative flex min-h-[270px] flex-col overflow-hidden border p-5 shadow-[0_8px_24px_rgba(13,42,53,0.04)] ${tone.card}`}>
+              <AdminTextileBand className="absolute inset-x-0 top-0 h-1.5" />
+              <div className="mt-1 flex items-start justify-between gap-4">
+                <span className="flex size-11 items-center justify-center border border-[#BFC2BE] bg-[#F7F5EF] text-[#163844]"><Icon className="size-5" aria-hidden="true" /></span>
+                <span className={`inline-flex items-center gap-2 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] ${tone.badge}`}><span className={`size-2 rounded-full ${tone.dot}`} />{area.status}</span>
               </div>
-
-              <h3 className="mt-5 font-heading text-2xl font-extrabold">{area.name}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#3E3027]/75">{area.purpose}</p>
-              <p className="mt-4 border-l-2 border-[#2E2018] pl-3 text-sm font-semibold leading-5">
-                {area.detail}
-              </p>
-
+              <h3 className="mt-5 font-heading text-2xl font-extrabold text-[#152F39]">{area.name}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#536168]">{area.purpose}</p>
+              <p className="mt-4 border-l-2 border-[#6E7A7D] pl-3 text-sm font-semibold leading-5 text-[#263F48]">{area.detail}</p>
               <div className="mt-auto flex items-end justify-between gap-4 pt-6">
-                <p className="font-mono text-[9px] uppercase tracking-[0.11em] text-[#4A382C]/60">
-                  Señal · {area.signal}
-                </p>
+                <p className="font-mono text-[9px] uppercase tracking-[0.11em] text-[#727A7B]">Señal · {area.signal}</p>
                 {area.href && (
-                  <Link
-                    href={area.href}
-                    aria-label={`Abrir ${area.name}`}
-                    className="inline-flex size-10 shrink-0 items-center justify-center border-2 border-[#2E2018] bg-[#FFF7EF] text-[#2E2018] transition-transform hover:-translate-y-0.5"
-                  >
+                  <Link href={area.href} aria-label={`Abrir ${area.name}`} className="inline-flex size-10 shrink-0 items-center justify-center border border-[#173946] bg-[#173946] text-white transition-colors hover:bg-[#285667]">
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
                 )}
@@ -358,62 +315,47 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="mt-14 grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
-        <section className="border-2 border-[#2E2018] bg-[#FFF8F0] p-6 sm:p-8">
-          <div className="flex items-start gap-4">
-            <span className="flex size-12 shrink-0 items-center justify-center bg-[#1F4B4B] text-white">
-              <ClipboardCheck className="size-6" aria-hidden="true" />
-            </span>
+        <section className="relative overflow-hidden border border-[#BCC2C1] bg-white p-6 sm:p-8">
+          <AdminTextileBand className="absolute inset-x-0 top-0 h-2" />
+          <div className="mt-2 flex items-start gap-4">
+            <span className="flex size-11 shrink-0 items-center justify-center bg-[#173946] text-white"><ClipboardCheck className="size-5" aria-hidden="true" /></span>
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#1F6A64]">
-                Registro de actividad
-              </p>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#315E62]">Registro de actividad</p>
               <h2 className="mt-2 font-heading text-3xl font-extrabold">La cámara de la oficina</h2>
             </div>
           </div>
-
-          <div className="mt-7 border-2 border-dashed border-[#8D7563] bg-[#F3E9DF] p-6 sm:p-8">
+          <div className="mt-7 border border-dashed border-[#9FA5A3] bg-[#F4F1EA] p-6 sm:p-8">
             <p className="font-heading text-xl font-bold">Aún no hay un historial unificado de agentes.</p>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#4A382C]/75">
-              Esta zona mostrará cada orden recibida, la herramienta utilizada, el resultado, la duración y cualquier aprobación necesaria. Hasta conectar ese registro, permanecerá explícitamente vacía para no inventar actividad.
-            </p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#526168]">Aquí se verá cada orden, la herramienta utilizada, el resultado, la duración y cualquier aprobación necesaria. Permanecerá explícitamente vacía hasta conectar el registro real.</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {["Orden", "Agente", "Herramienta", "Resultado", "Evidencia"].map((item) => (
-                <span key={item} className="border border-[#8D7563]/45 bg-[#FFF8F0] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-[#5A4638]">
-                  {item}
-                </span>
+                <span key={item} className="border border-[#C3C4BF] bg-white px-3 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-[#596468]">{item}</span>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="border-2 border-[#2E2018] bg-[#1F4B4B] p-6 text-[#FFF7EF] sm:p-8">
-          <div className="flex items-start gap-4">
-            <span className="flex size-12 shrink-0 items-center justify-center bg-[#F5B01B] text-[#2E2018]">
-              <MessageSquareText className="size-6" aria-hidden="true" />
-            </span>
+        <section className="relative overflow-hidden border border-[#173946] bg-[#173946] p-6 text-[#F5F0E7] sm:p-8">
+          <AdminTextileBand className="absolute inset-x-0 top-0 h-2" />
+          <div className="mt-2 flex items-start gap-4">
+            <span className="flex size-11 shrink-0 items-center justify-center bg-[#F0E4CE] text-[#173946]"><MessageSquareText className="size-5" aria-hidden="true" /></span>
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#DAB084]">
-                Cómo funciona
-              </p>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#D7BE94]">Cómo funciona</p>
               <h2 className="mt-2 font-heading text-3xl font-extrabold">De la orden al resultado</h2>
             </div>
           </div>
-
           <ol className="mt-7 space-y-3">
             {[
               { icon: Headphones, label: "1. Entrada", text: "ChatGPT, conversación de voz o una alerta programada." },
-              { icon: Sparkles, label: "2. Coordinación", text: "El agente interpreta la orden y define el trabajo necesario." },
+              { icon: MessageSquareText, label: "2. Coordinación", text: "El agente interpreta la orden y define el trabajo necesario." },
               { icon: ShieldCheck, label: "3. Herramientas", text: "Usa únicamente sistemas y permisos autorizados para esa tarea." },
               { icon: ClipboardCheck, label: "4. Evidencia", text: "El resultado y sus comprobaciones se registran en el portal." },
             ].map((step) => {
               const StepIcon = step.icon;
               return (
-                <li key={step.label} className="flex gap-4 border border-white/15 bg-black/10 p-4">
-                  <StepIcon className="mt-0.5 size-5 shrink-0 text-[#F5B01B]" aria-hidden="true" />
-                  <div>
-                    <p className="font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#DAB084]">{step.label}</p>
-                    <p className="mt-1 text-sm leading-5 text-white/72">{step.text}</p>
-                  </div>
+                <li key={step.label} className="flex gap-4 border border-white/12 bg-black/10 p-4">
+                  <StepIcon className="mt-0.5 size-5 shrink-0 text-[#D7BE94]" aria-hidden="true" />
+                  <div><p className="font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#D7BE94]">{step.label}</p><p className="mt-1 text-sm leading-5 text-white/70">{step.text}</p></div>
                 </li>
               );
             })}

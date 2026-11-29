@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import AdminTextileBand from "@/components/admin/AdminTextileBand";
 
 const MENU = [
   { href: "/admin", label: "Centro operativo" },
@@ -32,8 +33,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <div className="min-h-dvh bg-[#F8EEE3] text-[#2E2018]">
-      <div className="flex items-center gap-3 border-b-2 border-[#2E2018] bg-[#20150F] px-4 py-3 text-[#FFF7EF] lg:hidden">
+    <div className="min-h-dvh bg-[#F4F1EA] text-[#132E38]">
+      <div className="relative flex items-center gap-3 border-b border-[#C8BFAE] bg-[#0C2A35] px-4 py-3 text-[#F8F3E8] lg:hidden">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-black/35">
           <Image
             src="/guatilla-emblem.webp"
@@ -49,11 +50,13 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             Administración
           </p>
         </div>
+        <AdminTextileBand className="absolute inset-x-0 bottom-0 h-1" />
       </div>
 
       <div className="lg:grid lg:min-h-dvh lg:grid-cols-[260px_1fr]">
-        <aside className="border-b-2 border-[#2E2018] bg-[#20150F] text-[#FFF7EF] lg:sticky lg:top-0 lg:h-dvh lg:border-b-0 lg:border-r-2">
-          <div className="hidden border-b border-[#FFF7EF]/15 px-6 py-6 lg:block">
+        <aside className="relative border-b border-[#C8BFAE] bg-[#0C2A35] text-[#F8F3E8] lg:sticky lg:top-0 lg:h-dvh lg:border-b-0 lg:border-r">
+          <AdminTextileBand vertical className="absolute inset-y-0 right-0 hidden w-2 lg:flex" />
+          <div className="hidden border-b border-[#F8F3E8]/12 px-6 py-6 lg:block">
             <div className="flex items-center gap-4">
               <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-black/30 ring-1 ring-white/10">
                 <Image
@@ -66,7 +69,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 />
               </span>
               <div>
-                <p className="font-brand text-2xl leading-none text-[#DAB084]">Guatilla</p>
+                <p className="font-brand text-2xl leading-none text-[#DFC18C]">Guatilla</p>
                 <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[#FFF7EF]/55">
                   Administración
                 </p>
@@ -89,8 +92,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                   href={item.href}
                   className={`shrink-0 px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DDA83A] ${
                     active
-                      ? "bg-[#DDA83A] text-[#2E2018]"
-                      : "text-[#FFF7EF] hover:bg-[#FFF7EF]/10"
+                      ? "bg-[#F0E4CE] text-[#0C2A35] shadow-[inset_4px_0_0_#B94D30]"
+                      : "text-[#F8F3E8] hover:bg-[#F8F3E8]/8"
                   }`}
                 >
                   {item.label}
@@ -109,7 +112,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               type="button"
               onClick={logout}
               disabled={loggingOut}
-              className="w-full border border-[#FFF7EF]/35 px-4 py-3 text-left font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#FFF7EF] hover:bg-[#A94B2F] disabled:opacity-60"
+                className="w-full border border-[#F8F3E8]/30 px-4 py-3 text-left font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#F8F3E8] hover:border-[#DFC18C] hover:bg-[#F8F3E8]/8 disabled:opacity-60"
             >
               {loggingOut ? "Cerrando…" : "Cerrar sesión"}
             </button>
