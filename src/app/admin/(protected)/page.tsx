@@ -96,10 +96,10 @@ export default async function AdminCompaniesPage() {
                 ) : (
                   <span className="flex h-24 w-32 shrink-0 items-center justify-center border border-[#BFC2BE] bg-white p-1 shadow-[0_6px_18px_rgba(13,42,53,0.06)]">
                     <Image
-                      src="/assets/guatilla-as-half-sun.png"
-                      alt="Medio sol de Kaffe Guatilla que identifica a Guatilla AS"
-                      width={3983}
-                      height={1467}
+                      src="/assets/guatilla-as-half-sun-black.png"
+                      alt="Medio sol negro de Kaffe Guatilla que identifica a Guatilla AS"
+                      width={1774}
+                      height={887}
                       sizes="128px"
                       className="h-auto w-full object-contain"
                     />

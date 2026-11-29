@@ -248,10 +248,10 @@ export default async function AdminDashboardPage() {
             <AdminTextileBand vertical className="absolute inset-y-0 left-0 w-3" />
             <div className="w-full max-w-[340px] border border-white/20 bg-white p-4 text-center shadow-[0_16px_34px_rgba(0,0,0,0.16)]">
               <Image
-                src="/assets/guatilla-as-half-sun.png"
-                alt="Medio sol de Kaffe Guatilla que identifica a Guatilla AS"
-                width={3983}
-                height={1467}
+                src="/assets/guatilla-as-half-sun-black.png"
+                alt="Medio sol negro de Kaffe Guatilla que identifica a Guatilla AS"
+                width={1774}
+                height={887}
                 preload
                 sizes="(max-width: 1024px) 340px, 340px"
                 className="h-auto w-full object-contain"
