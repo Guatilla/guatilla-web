@@ -7,6 +7,7 @@ import {
   CircleDollarSign,
   ClipboardCheck,
   CloudCog,
+  Flame,
   Headphones,
   MessageSquareText,
   PackageCheck,
@@ -45,6 +46,7 @@ type AgentArea = {
   detail: string;
   signal: string;
   href?: string;
+  linkLabel?: string;
   icon: LucideIcon;
   tone: AgentTone;
 };
@@ -201,6 +203,17 @@ export default async function AdminDashboardPage() {
       tone: "available",
     },
     {
+      name: "Guatilla Tostaduría",
+      purpose: "Consulta las cargas y las evidencias del piloto de tostado.",
+      status: "Piloto disponible",
+      detail: "El acceso requiere tu cuenta de Google autorizada.",
+      signal: "Panel privado de Tostaduría",
+      href: "https://tost-panel-piloto-353524899304.europe-north1.run.app/",
+      linkLabel: "Abrir piloto",
+      icon: Flame,
+      tone: "available",
+    },
+    {
       name: "Agente de plataforma",
       purpose: "Supervisará web, integraciones, despliegues e incidencias técnicas.",
       status: "Telemetría pendiente",
@@ -240,7 +253,7 @@ export default async function AdminDashboardPage() {
               <Link href="/admin" className="inline-flex items-center gap-2 border border-white/30 px-5 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-white no-underline transition-colors hover:bg-white/10">
                 Cambiar empresa
               </Link>
-              <span className="font-mono text-[10px] uppercase tracking-[0.13em] text-white/55">6 áreas supervisadas</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.13em] text-white/55">{agentAreas.length} áreas supervisadas</span>
             </div>
           </div>
 
@@ -319,7 +332,12 @@ export default async function AdminDashboardPage() {
               <div className="mt-auto flex items-end justify-between gap-4 pt-6">
                 <p className="font-mono text-[9px] uppercase tracking-[0.11em] text-[#727A7B]">Señal · {area.signal}</p>
                 {area.href && (
-                  <Link href={area.href} aria-label={`Abrir ${area.name}`} className="inline-flex size-10 shrink-0 items-center justify-center border border-[#173946] bg-[#173946] text-white transition-colors hover:bg-[#285667]">
+                  <Link
+                    href={area.href}
+                    aria-label={area.linkLabel ? undefined : `Abrir ${area.name}`}
+                    className={`inline-flex h-10 shrink-0 items-center justify-center gap-2 border border-[#173946] bg-[#173946] text-white no-underline transition-colors hover:bg-[#285667] ${area.linkLabel ? "px-3 text-xs font-semibold" : "w-10"}`}
+                  >
+                    {area.linkLabel}
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
                 )}
