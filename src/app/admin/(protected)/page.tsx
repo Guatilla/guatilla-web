@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, MapPin, PencilLine, ShieldCheck } from "lucide-react";
+import { ArrowRight, MapPin, PencilLine, ShieldCheck } from "lucide-react";
 import AdminTextileBand from "@/components/admin/AdminTextileBand";
 import { ADMIN_COMPANIES } from "@/config/adminCompanies";
 import { requireAdminPage } from "@/lib/adminPageAuth";
 
 export const metadata: Metadata = {
-  title: "Café Guatilla | Administración",
+  title: "Kaffe Guatilla | Administración",
   robots: { index: false, follow: false },
 };
 
@@ -24,7 +24,7 @@ export default async function AdminCompaniesPage() {
             </span>
             <p className="mt-8 font-brand text-2xl text-[#DAB98A]">Portal empresarial</p>
             <h1 className="mt-3 font-heading text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-              Café Guatilla
+              Kaffe Guatilla
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">
               Selecciona la empresa que vas a administrar. Cada espacio conserva sus propios proyectos, datos, permisos y actividades.
@@ -46,7 +46,7 @@ export default async function AdminCompaniesPage() {
             <div className="relative flex size-52 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-white sm:size-60">
               <Image
                 src="/guatilla-logo-oficial.webp"
-                alt="Marca Café Guatilla"
+                alt="Logotipo de Kaffe Guatilla"
                 width={250}
                 height={250}
                 priority
@@ -94,8 +94,15 @@ export default async function AdminCompaniesPage() {
                     />
                   </span>
                 ) : (
-                  <span className="flex size-12 items-center justify-center border border-[#BFC2BE] bg-[#F7F5EF] text-[#163844]">
-                    <Building2 className="size-6" aria-hidden="true" />
+                  <span className="flex h-24 w-32 shrink-0 items-center justify-center border border-[#BFC2BE] bg-white p-1 shadow-[0_6px_18px_rgba(13,42,53,0.06)]">
+                    <Image
+                      src="/assets/guatilla-as-half-sun.png"
+                      alt="Medio sol de Kaffe Guatilla que identifica a Guatilla AS"
+                      width={3983}
+                      height={1467}
+                      sizes="128px"
+                      className="h-auto w-full object-contain"
+                    />
                   </span>
                 )}
                 <span

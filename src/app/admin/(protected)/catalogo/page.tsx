@@ -7,7 +7,7 @@ import type { AdminCatalog } from "@/types/catalog";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Catálogo · administración | Café Guatilla",
+  title: "Catálogo · administración | Kaffe Guatilla",
   robots: { index: false, follow: false },
 };
 

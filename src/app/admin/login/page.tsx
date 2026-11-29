@@ -4,7 +4,7 @@ import AdminLoginForm from "@/components/admin/AdminLoginForm";
 import { isAdminAuthenticated } from "@/lib/adminPageAuth";
 
 export const metadata: Metadata = {
-  title: "Administración | Café Guatilla",
+  title: "Administración | Kaffe Guatilla",
   robots: { index: false, follow: false },
 };
 
