@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -56,24 +57,43 @@ export default async function CaceAdministrationPage() {
 
   return (
     <section className="pb-12">
-      <div className="relative overflow-hidden border border-[#283D43] bg-[#0D2A35] px-6 py-9 text-[#F5F0E7] shadow-[0_18px_45px_rgba(13,42,53,0.14)] sm:px-10 sm:py-12 lg:px-12 lg:py-14">
-        <AdminTextileBand className="absolute inset-x-0 bottom-0 h-4 sm:h-5" />
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <span className="border border-white/25 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#E5D1AC]">
-            Guatilla · Empresa
-          </span>
-          <Link href="/admin" className="inline-flex items-center gap-2 border border-white/30 px-4 py-3 font-mono text-[9px] font-bold uppercase tracking-[0.11em] text-white no-underline hover:bg-white/10">
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            Cambiar empresa
-          </Link>
+      <div className="relative overflow-hidden border border-[#283D43] bg-[#0D2A35] text-[#F5F0E7] shadow-[0_18px_45px_rgba(13,42,53,0.14)]">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="px-6 py-9 pb-14 sm:px-10 sm:py-12 sm:pb-16 lg:px-12 lg:py-14 lg:pb-16">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <span className="border border-white/25 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#E5D1AC]">
+                Guatilla · Empresa
+              </span>
+              <Link href="/admin" className="inline-flex items-center gap-2 border border-white/30 px-4 py-3 font-mono text-[9px] font-bold uppercase tracking-[0.11em] text-white no-underline hover:bg-white/10">
+                <ArrowLeft className="size-4" aria-hidden="true" />
+                Cambiar empresa
+              </Link>
+            </div>
+            <p className="mt-8 font-brand text-xl text-[#DAB98A]">{company.country}</p>
+            <h1 className="mt-3 max-w-4xl font-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+              {company.name}
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-white/68 sm:text-lg">
+              Espacio administrativo separado para gestionar la operación colombiana y sus cuatro proyectos funcionales.
+            </p>
+          </div>
+
+          <div className="relative flex min-h-[300px] items-center justify-center border-t border-white/12 bg-[#F4F1EA] px-8 py-10 lg:min-h-full lg:border-l lg:border-t-0">
+            <AdminTextileBand vertical className="absolute inset-y-0 left-0 hidden w-3 lg:flex" />
+            <div className="w-full max-w-[270px] border border-[#D4C7B1] bg-white p-4 shadow-[0_16px_34px_rgba(13,42,53,0.14)]">
+              <Image
+                src="/assets/cace-logo-oficial.png"
+                alt="Logotipo oficial de CACE L&G S.A.S."
+                width={640}
+                height={640}
+                preload
+                sizes="(max-width: 1024px) 270px, 270px"
+                className="h-auto w-full object-contain"
+              />
+            </div>
+          </div>
         </div>
-        <p className="mt-8 font-brand text-xl text-[#DAB98A]">{company.country}</p>
-        <h1 className="mt-3 max-w-4xl font-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-          {company.name}
-        </h1>
-        <p className="mt-5 max-w-2xl text-base leading-7 text-white/68 sm:text-lg">
-          Espacio administrativo separado para gestionar la operación colombiana y sus cuatro proyectos funcionales.
-        </p>
+        <AdminTextileBand className="absolute inset-x-0 bottom-0 h-4 sm:h-5" />
       </div>
 
       <div className="mt-8 flex items-start gap-4 border-l-4 border-[#B8793B] bg-[#F1E2D8] p-5 text-[#5E3827]">

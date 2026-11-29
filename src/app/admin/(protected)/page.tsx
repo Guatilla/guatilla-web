@@ -82,9 +82,22 @@ export default async function AdminCompaniesPage() {
             >
               <AdminTextileBand className="absolute inset-x-0 top-0 h-2" />
               <div className="mt-2 flex items-start justify-between gap-4">
-                <span className="flex size-12 items-center justify-center border border-[#BFC2BE] bg-[#F7F5EF] text-[#163844]">
-                  <Building2 className="size-6" aria-hidden="true" />
-                </span>
+                {company.slug === "cace-lg" ? (
+                  <span className="flex h-24 w-32 shrink-0 items-center justify-center border border-[#BFC2BE] bg-white p-1 shadow-[0_6px_18px_rgba(13,42,53,0.06)]">
+                    <Image
+                      src="/assets/cace-logo-oficial.png"
+                      alt="Logotipo oficial de CACE L&G S.A.S."
+                      width={640}
+                      height={640}
+                      sizes="128px"
+                      className="size-full object-contain"
+                    />
+                  </span>
+                ) : (
+                  <span className="flex size-12 items-center justify-center border border-[#BFC2BE] bg-[#F7F5EF] text-[#163844]">
+                    <Building2 className="size-6" aria-hidden="true" />
+                  </span>
+                )}
                 <span
                   className={`inline-flex items-center gap-2 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.1em] ${
                     connected
