@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -12,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import AdminTextileBand from "@/components/admin/AdminTextileBand";
+import CaceBrandMark, { CaceWordmark } from "@/components/admin/CaceBrandMark";
 import { getAdminCompany } from "@/config/adminCompanies";
 import { requireAdminPage } from "@/lib/adminPageAuth";
 
@@ -70,8 +70,8 @@ export default async function CaceAdministrationPage() {
               </Link>
             </div>
             <p className="mt-8 font-brand text-xl text-[#DAB98A]">{company.country}</p>
-            <h1 className="mt-3 max-w-4xl font-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-              {company.name}
+            <h1 className="mt-4 max-w-2xl">
+              <CaceWordmark tone="light" priority />
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-white/68 sm:text-lg">
               Espacio administrativo separado para gestionar la operación colombiana y sus cuatro proyectos funcionales.
@@ -81,15 +81,7 @@ export default async function CaceAdministrationPage() {
           <div className="relative flex min-h-[300px] items-center justify-center border-t border-white/12 bg-[#F4F1EA] px-8 py-10 lg:min-h-full lg:border-l lg:border-t-0">
             <AdminTextileBand vertical className="absolute inset-y-0 left-0 hidden w-3 lg:flex" />
             <div className="w-full max-w-[270px] border border-[#D4C7B1] bg-white p-4 shadow-[0_16px_34px_rgba(13,42,53,0.14)]">
-              <Image
-                src="/assets/cace-logo-oficial.png"
-                alt="Logotipo completo de CACE L&G S.A.S."
-                width={640}
-                height={640}
-                preload
-                sizes="(max-width: 1024px) 270px, 270px"
-                className="h-auto w-full object-contain"
-              />
+              <CaceBrandMark priority />
             </div>
           </div>
         </div>
