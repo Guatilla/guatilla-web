@@ -7,11 +7,13 @@ import { useState } from "react";
 import AdminTextileBand from "@/components/admin/AdminTextileBand";
 
 const MENU = [
-  { href: "/admin", label: "Centro operativo" },
-  { href: "/admin/catalogo", label: "Catálogo" },
-  { href: "/admin/sporbarhet", label: "Lotes y trazabilidad" },
-  { href: "/admin/pedidos", label: "Pedidos" },
-  { href: "/admin/pagos", label: "Pagos" },
+  { href: "/admin", label: "Empresas" },
+  { href: "/admin/empresas/guatilla-as", label: "Guatilla AS" },
+  { href: "/admin/empresas/cace-lg", label: "CACE L&G" },
+  { href: "/admin/catalogo", label: "Guatilla AS · Catálogo" },
+  { href: "/admin/sporbarhet", label: "Guatilla AS · Trazabilidad" },
+  { href: "/admin/pedidos", label: "Guatilla AS · Pedidos" },
+  { href: "/admin/pagos", label: "Guatilla AS · Pagos" },
 ] as const;
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
