@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const MENU = [
-  { href: "/admin", label: "Resumen" },
+  { href: "/admin", label: "Centro operativo" },
   { href: "/admin/catalogo", label: "Catálogo" },
   { href: "/admin/sporbarhet", label: "Lotes y trazabilidad" },
   { href: "/admin/pedidos", label: "Pedidos" },
@@ -31,18 +32,46 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <div className="min-h-dvh bg-[#FDF1E5] text-[#2E2018]">
-      <div className="border-b-2 border-[#2E2018] bg-[#1F4B4B] px-4 py-3 text-[#FFF7EF] lg:hidden">
-        <p className="font-heading text-lg font-extrabold">Guatilla · Administración</p>
+    <div className="min-h-dvh bg-[#F8EEE3] text-[#2E2018]">
+      <div className="flex items-center gap-3 border-b-2 border-[#2E2018] bg-[#20150F] px-4 py-3 text-[#FFF7EF] lg:hidden">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-black/35">
+          <Image
+            src="/guatilla-emblem.webp"
+            alt=""
+            width={36}
+            height={36}
+            className="size-9 object-contain"
+          />
+        </span>
+        <div>
+          <p className="font-brand text-lg leading-none">Guatilla</p>
+          <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#FFF7EF]/60">
+            Administración
+          </p>
+        </div>
       </div>
 
       <div className="lg:grid lg:min-h-dvh lg:grid-cols-[260px_1fr]">
-        <aside className="border-b-2 border-[#2E2018] bg-[#2E2018] text-[#FFF7EF] lg:sticky lg:top-0 lg:h-dvh lg:border-b-0 lg:border-r-2">
-          <div className="hidden border-b border-[#FFF7EF]/20 px-6 py-7 lg:block">
-            <p className="font-heading text-xl font-extrabold italic">Kaffe Guatilla</p>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFF7EF]/60">
-              Administración
-            </p>
+        <aside className="border-b-2 border-[#2E2018] bg-[#20150F] text-[#FFF7EF] lg:sticky lg:top-0 lg:h-dvh lg:border-b-0 lg:border-r-2">
+          <div className="hidden border-b border-[#FFF7EF]/15 px-6 py-6 lg:block">
+            <div className="flex items-center gap-4">
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-black/30 ring-1 ring-white/10">
+                <Image
+                  src="/guatilla-emblem.webp"
+                  alt="Emblema multicolor de Guatilla"
+                  width={58}
+                  height={58}
+                  priority
+                  className="size-[58px] object-contain"
+                />
+              </span>
+              <div>
+                <p className="font-brand text-2xl leading-none text-[#DAB084]">Guatilla</p>
+                <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[#FFF7EF]/55">
+                  Administración
+                </p>
+              </div>
+            </div>
           </div>
 
           <nav
