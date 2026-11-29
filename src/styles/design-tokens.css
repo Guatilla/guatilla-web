@@ -2,17 +2,19 @@
   /* ========================================
    BASE BRAND (CORE)
   ======================================== */
-  --brand-linen: #FAF4EC;
-  --brand-cream: #FDFCF8;
-  --brand-coffee: #3C2A21;
+  --brand-linen: #F7F8FA;
+  --brand-cream: #FFFFFF;
+  --brand-navy: #0E2951;
+  --brand-aqua: #61CAD0;
+  --brand-coffee: var(--brand-navy);
 
   /* ========================================
    WARM (logo izquierda 🔶)
   ======================================== */
-  --brand-terracotta: #D0694D;
-  --brand-terracotta-dark: #8A3E2F;
-  --brand-orange: #E9822B;
-  --brand-gold: #D9A441;
+  --brand-terracotta: #C84F2F;
+  --brand-terracotta-dark: #A33A27;
+  --brand-orange: #F17A24;
+  --brand-gold: #E0A51E;
 
   /* ========================================
    NATURE (logo derecha 🌿)
@@ -24,7 +26,7 @@
   /* ========================================
    ACCENT (usar poco ⚠️)
   ======================================== */
-  --brand-vichy: #B33939;
+  --brand-vichy: #B93632;
 
   /* ========================================
    SEMANTIC BASE
@@ -44,7 +46,7 @@
 
   /* DARK (coffee) */
   --theme-dark-bg: var(--brand-coffee);
-  --theme-dark-surface: #4A3025;
+  --theme-dark-surface: #173A63;
   --theme-dark-text: var(--brand-cream);
   --theme-dark-muted: rgba(253, 252, 248, 0.75);
 

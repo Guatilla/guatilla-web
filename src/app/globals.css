@@ -38,7 +38,7 @@
     transition: all 0.25s ease;
   }
   .nav-link:hover {
-    color: #d0694d;
+    color: var(--brand-terracotta);
     opacity: 1;
   }
   .flex-center {
@@ -51,7 +51,7 @@
     @apply bg-white/70 backdrop-blur-md border border-brand-coffee/10;
   }
   .text-shadow-sm {
-    text-shadow: 1px 1px 2px rgba(60, 42, 33, 0.3); /* using brand-coffee */
+    text-shadow: 1px 1px 2px rgba(14, 41, 81, 0.3);
   }
   
   /* Vintage / Texture Utilities */
@@ -86,16 +86,28 @@
     font-weight: 400;
   }
   .stitch {
-    border: 2.5px dashed rgba(60, 42, 33, 0.4);
+    border: 2.5px dashed rgba(14, 41, 81, 0.4);
   }
   .stitch-light {
     border: 2.5px dashed rgba(253, 252, 248, 0.45);
   }
   .pop {
-    box-shadow: 6px 6px 0 rgba(60, 42, 33, 0.16);
+    box-shadow: 6px 6px 0 rgba(14, 41, 81, 0.16);
   }
   .pop-sm {
-    box-shadow: 5px 5px 0 rgba(60, 42, 33, 0.16);
+    box-shadow: 5px 5px 0 rgba(14, 41, 81, 0.16);
+  }
+
+  /* Motivo inspirado en el tejido blanco y negro del empaque oficial. */
+  .brand-textile-band {
+    background-color: #171717;
+    background-image:
+      linear-gradient(45deg, transparent 36%, rgba(255, 255, 255, 0.92) 37% 44%, transparent 45% 55%, rgba(255, 255, 255, 0.72) 56% 63%, transparent 64%),
+      linear-gradient(-45deg, transparent 36%, rgba(255, 255, 255, 0.82) 37% 44%, transparent 45% 55%, rgba(255, 255, 255, 0.6) 56% 63%, transparent 64%),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 8px);
+    background-position: 0 0, 14px 0, 0 0;
+    background-size: 28px 18px, 28px 18px, 16px 100%;
+    border-block: 1px solid rgba(14, 41, 81, 0.35);
   }
 }
 

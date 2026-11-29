@@ -23,22 +23,22 @@ const SEASONAL_COPY = {
     benefits: [
       {
         n: "✓",
-        bg: "#A94B2F",
-        fg: "#FFF7EF",
+        bg: "#C84F2F",
+        fg: "#FFFFFF",
         title: "Registered with the Norwegian Food Safety Authority",
         body: "Importer and first recipient of food products in Norway.",
       },
       {
         n: "✓",
-        bg: "#DDA83A",
-        fg: "#2E2018",
+        bg: "#E0A51E",
+        fg: "#0E2951",
         title: "100% traceability · GS1",
         body: "Documented lot by lot, from the tree to the bag.",
       },
       {
         n: "✓",
-        bg: "#1F4B4B",
-        fg: "#FFF7EF",
+        bg: "#0E2951",
+        fg: "#FFFFFF",
         title: "Direct trade",
         body: "Direct trade with our family at origin.",
       },
@@ -55,22 +55,22 @@ const SEASONAL_COPY = {
     benefits: [
       {
         n: "✓",
-        bg: "#A94B2F",
-        fg: "#FFF7EF",
+        bg: "#C84F2F",
+        fg: "#FFFFFF",
         title: "Registrados ante la Autoridad Noruega de Seguridad Alimentaria",
         body: "Importador y primer receptor de alimentos en Noruega.",
       },
       {
         n: "✓",
-        bg: "#DDA83A",
-        fg: "#2E2018",
+        bg: "#E0A51E",
+        fg: "#0E2951",
         title: "100 % de trazabilidad · GS1",
         body: "Documentado lote a lote, desde el árbol hasta la bolsa.",
       },
       {
         n: "✓",
-        bg: "#1F4B4B",
-        fg: "#FFF7EF",
+        bg: "#0E2951",
+        fg: "#FFFFFF",
         title: "Comercio directo",
         body: "Comercio directo con nuestra familia en el origen.",
       },
@@ -79,15 +79,15 @@ const SEASONAL_COPY = {
 } as const;
 
 /* ── Tokens (modern patchwork) ─────────────────────────────────── */
-const CREAM = "#FDF1E5";
-const WARM = "#F2E6D8";
-const INK = "#2E2018";
-const BODY = "#4A382C";
-const TERRA = "#A94B2F";
-const MUSTARD = "#DDA83A";
-const OLIVE = "#5C7148";
-const TEAL = "#1F4B4B";
-const ON_DARK = "#FFF7EF";
+const CREAM = "#F7F8FA";
+const WARM = "#EEF2F6";
+const INK = "#0E2951";
+const BODY = "#29415F";
+const TERRA = "#C84F2F";
+const MUSTARD = "#E0A51E";
+const OLIVE = INK;
+const TEAL = INK;
+const ON_DARK = "#FFFFFF";
 
 const F_BITTER = "var(--font-bitter), Georgia, serif";
 const F_KARLA = "var(--font-karla), system-ui, sans-serif";

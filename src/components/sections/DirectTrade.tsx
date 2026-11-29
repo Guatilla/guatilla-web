@@ -33,11 +33,11 @@ const DIRECT_TRADE_COPY = {
 } as const;
 
 /* ── Tokens (modern patchwork) ─────────────────────────────────── */
-const CREAM = "#FDF1E5";
-const WARM = "#F2E6D8";
-const INK = "#2E2018";
-const TERRA = "#A94B2F";
-const ON_DARK = "#FFF7EF";
+const CREAM = "#F7F8FA";
+const WARM = "#EEF2F6";
+const INK = "#0E2951";
+const TERRA = "#C84F2F";
+const ON_DARK = "#FFFFFF";
 
 const F_BITTER = "var(--font-bitter), Georgia, serif";
 const F_KARLA = "var(--font-karla), system-ui, sans-serif";

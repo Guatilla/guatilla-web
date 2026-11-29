@@ -16,9 +16,6 @@ import { stripLocaleFromPathname } from "@/i18n/config";
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-coffee focus-visible:ring-offset-2 focus-visible:ring-offset-brand-cream";
 
-const STITCH_RULE =
-  "repeating-linear-gradient(90deg,#3C2A21 0 14px,transparent 14px 24px)";
-
 function Logo({ small = false }: { small?: boolean }) {
   return (
     <Image
@@ -122,7 +119,7 @@ export default function Navbar() {
         onMouseLeave={() => setIsMenuOpen(false)}
       >
         {/* 1) announcement bar */}
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5 bg-brand-teal px-4 py-2.5 text-center text-brand-cream sm:gap-x-[26px]">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5 bg-brand-coffee px-4 py-2.5 text-center text-brand-cream sm:gap-x-[26px]">
           <span className="text-[10.5px] font-bold uppercase tracking-[0.16em]">
             {copy.announcement}
           </span>
@@ -164,7 +161,7 @@ export default function Navbar() {
                 pathnameWithoutLocale.startsWith(`${item.href}/`);
               const cls = `${FOCUS_RING} block px-4 py-2.5 font-heading text-[17px] font-semibold motion-safe:transition-colors ${
                 active
-                  ? "-rotate-1 bg-brand-olive text-brand-cream"
+                  ? "-rotate-1 bg-brand-coffee text-brand-cream"
                   : "text-brand-coffee hover:bg-brand-gold hover:text-brand-coffee"
               }`;
               return item.hasMenu ? (
@@ -237,7 +234,7 @@ export default function Navbar() {
               <Link
                 href="/shop"
                 onClick={() => setIsMenuOpen(false)}
-                className={`flex min-h-[170px] w-[320px] shrink-0 -rotate-1 flex-col justify-between border-[1.5px] border-dashed border-[color:rgba(253,252,248,0.6)] bg-brand-teal px-[22px] py-5 text-brand-cream ${FOCUS_RING}`}
+                className={`flex min-h-[170px] w-[320px] shrink-0 -rotate-1 flex-col justify-between border-[1.5px] border-dashed border-white/60 bg-brand-coffee px-[22px] py-5 text-brand-cream ${FOCUS_RING}`}
               >
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold">
@@ -259,8 +256,8 @@ export default function Navbar() {
           </div>
         )}
 
-        {/* 3) stitched bottom rule */}
-        <div className="h-[3px] w-full" style={{ background: STITCH_RULE }} />
+        {/* 3) textile band from the packaging identity */}
+        <div className="brand-textile-band h-4 w-full" aria-hidden="true" />
       </nav>
 
       <MobileMenu

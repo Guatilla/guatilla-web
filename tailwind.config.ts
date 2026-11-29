@@ -24,6 +24,8 @@ const config: Config = {
           linen: "var(--brand-linen)",
           cream: "var(--brand-cream)",
           coffee: "var(--brand-coffee)",
+          navy: "var(--brand-navy)",
+          aqua: "var(--brand-aqua)",
 
           terracotta: "var(--brand-terracotta)",
           "terracotta-dark": "var(--brand-terracotta-dark)",
@@ -82,9 +84,9 @@ const config: Config = {
          SHADOWS (editorial feel)
       ======================================== */
       boxShadow: {
-        soft: "0 10px 30px rgba(60, 42, 33, 0.06)",
-        editorial: "0 20px 60px rgba(60, 42, 33, 0.12)",
-        deep: "0 30px 80px rgba(60, 42, 33, 0.18)",
+        soft: "0 10px 30px rgba(14, 41, 81, 0.06)",
+        editorial: "0 20px 60px rgba(14, 41, 81, 0.12)",
+        deep: "0 30px 80px rgba(14, 41, 81, 0.18)",
       },
 
       borderRadius: {

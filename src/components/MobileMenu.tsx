@@ -41,7 +41,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   return (
     <div className="fixed inset-0 z-[100] flex flex-col bg-brand-linen">
       {/* announcement */}
-      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 bg-brand-teal px-3 py-2.5 text-center text-brand-cream">
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 bg-brand-coffee px-3 py-2.5 text-center text-brand-cream">
         <span className="text-[10px] font-bold uppercase tracking-[0.14em]">
           {copy.mobile.shipping}
         </span>
@@ -111,11 +111,8 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         </Link>
       </div>
 
-      {/* stitched rule */}
-      <div
-        className="h-[3px] w-full"
-        style={{ background: "repeating-linear-gradient(90deg,#3C2A21 0 14px,transparent 14px 24px)" }}
-      />
+      {/* textile band from the packaging identity */}
+      <div className="brand-textile-band h-4 w-full" aria-hidden="true" />
 
       {/* links — stacked; active on its olive patch */}
       <div className="flex grow flex-col gap-1.5 overflow-y-auto px-4 py-6">
@@ -130,7 +127,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               onClick={onClose}
               className={`${FOCUS_RING} px-4 py-3 font-heading text-2xl font-semibold ${
                 active
-                  ? "-rotate-1 self-start bg-brand-olive text-brand-cream"
+                  ? "-rotate-1 self-start bg-brand-coffee text-brand-cream"
                   : "text-brand-coffee"
               }`}
             >
@@ -164,7 +161,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         </div>
       </div>
 
-      <div className="border-[1.5px] border-dashed border-[color:rgba(60,42,33,0.55)] m-4 bg-brand-cream px-5 py-4 text-center text-sm font-medium italic text-brand-coffee/70">
+      <div className="m-4 border-[1.5px] border-dashed border-brand-coffee/45 bg-brand-cream px-5 py-4 text-center text-sm font-medium italic text-brand-coffee/70">
         «{copy.mobile.statement}»
       </div>
     </div>
