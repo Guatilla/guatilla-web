@@ -10,6 +10,7 @@ const MENU = [
   { href: "/admin", label: "Empresas" },
   { href: "/admin/empresas/guatilla-as", label: "Guatilla AS" },
   { href: "/admin/empresas/cace-lg", label: "CACE L&G" },
+  { href: "/admin/cargas", label: "Cargas de prueba" },
   { href: "/admin/catalogo", label: "Guatilla AS · Catálogo" },
   { href: "/admin/sporbarhet", label: "Guatilla AS · Trazabilidad" },
   { href: "/admin/pedidos", label: "Guatilla AS · Pedidos" },
