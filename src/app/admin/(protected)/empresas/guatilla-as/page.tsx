@@ -220,7 +220,7 @@ export default async function AdminDashboardPage() {
       detail: "Todavía no hay un monitor técnico ni un registro de tareas conectado a esta vista.",
       signal: "Sin monitor conectado",
       href: "/admin/empresas/guatilla-as/web",
-      linkLabel: "Registrar tiempo",
+      linkLabel: "Registro de actividades y tiempos",
       icon: CloudCog,
       tone: "pending",
     },

@@ -6,7 +6,7 @@ import { requireAdminPage } from "@/lib/adminPageAuth";
 import { getPrisma } from "@/lib/prisma";
 import { readWebTimeEntry, webWorkDate } from "@/lib/webTimeEntry";
 
-export const metadata = { title: "Guatilla Web | Registro de tiempo", robots: { index: false, follow: false } };
+export const metadata = { title: "Registro de actividades y tiempos", robots: { index: false, follow: false } };
 
 const href = "/admin/empresas/guatilla-as/web";
 const field = "mt-1 w-full border border-[#A4ABA8] bg-white px-3 py-2 text-[#172E38]";
@@ -78,8 +78,8 @@ export default async function WebTimePage({ searchParams }: { searchParams: Prom
     <section className="mx-auto max-w-5xl space-y-7 pb-8 text-[#172E38]" aria-labelledby="web-time-title">
       <header className="relative overflow-hidden bg-[#102E3A] px-6 py-8 text-white sm:px-10">
         <Link href="/admin/empresas/guatilla-as" className="text-sm font-semibold text-[#F1DBAC] underline">Volver a Guatilla AS</Link>
-        <h1 id="web-time-title" className="mt-4 font-heading text-4xl font-extrabold">Guatilla Web</h1>
-        <p className="mt-2">Registro de tiempo de programación y diseño</p>
+        <h1 id="web-time-title" className="mt-4 font-heading text-4xl font-extrabold">Registro de actividades y tiempos</h1>
+        <p className="mt-2">Guatilla AS · Web</p>
         <AdminTextileBand className="absolute inset-x-0 bottom-0 h-2" />
       </header>
 
