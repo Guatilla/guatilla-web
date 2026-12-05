@@ -14,8 +14,8 @@ const PILLARS = [
   {
     n: "01",
     tone: "bg-brand-terracotta text-brand-cream",
-    title: "Dyrket av oss",
-    body: "Vi kjøper ikke anonyme kaffepartier. Vi steller kaffetrærne på familiegårdene våre i Agustín Codazzi.",
+    title: "Dyrket av familien vår",
+    body: "Vi kjøper ikke anonyme kaffepartier. Familien vår dyrker kaffe på egne gårder i Agustín Codazzi, mellom 900 og 2 200 meter over havet.",
   },
   {
     n: "02",
@@ -32,9 +32,9 @@ const PILLARS = [
 ];
 
 const CATALOG_COPY = {
-  no: { coming: "Salget åpner snart", unavailable: "Katalogen er midlertidig utilgjengelig", from: "Fra", view: "Se produkt", variants: "Varianter" },
-  en: { coming: "Sales coming soon", unavailable: "The catalogue is temporarily unavailable", from: "From", view: "View product", variants: "Variants" },
-  es: { coming: "Venta próximamente", unavailable: "El catálogo no está disponible temporalmente", from: "Desde", view: "Ver producto", variants: "Variantes" },
+  no: { incomingTitle: "Kaffepartier fra Colombia kommer snart", incomingBody: "Vi forbereder importen til Norge via Cafenlace", unavailable: "Katalogen er midlertidig utilgjengelig", from: "Fra", view: "Se produkt", variants: "Varianter" },
+  en: { incomingTitle: "Upcoming lots from Colombia", incomingBody: "We’re preparing their arrival in Norway through Cafenlace", unavailable: "The catalogue is temporarily unavailable", from: "From", view: "View product", variants: "Variants" },
+  es: { incomingTitle: "Próximos lotes de Colombia", incomingBody: "Preparando la llegada a Noruega a través de Cafenlace", unavailable: "El catálogo no está disponible temporalmente", from: "Desde", view: "Ver producto", variants: "Variantes" },
 } as const;
 
 const BTN_FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-coffee";
@@ -66,7 +66,12 @@ export default async function Home() {
     <section className="container-page pb-14"><span className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-terracotta">{copy.pillarsEyebrow}</span><h2 className="mt-2 max-w-[18ch] font-heading text-3xl font-extrabold leading-[1.08] sm:text-4xl lg:text-[44px]">{copy.pillarsTitle}</h2><div className="mt-7 flex flex-col gap-[2px] border-2 border-brand-coffee bg-brand-coffee min-[760px]:flex-row">{pillars.map((pillar) => <div key={pillar.n} className="flex flex-1 flex-col bg-brand-cream p-7 lg:p-8"><span className={`inline-flex w-fit items-center px-2.5 py-1.5 font-heading text-[15px] font-extrabold italic leading-none ${pillar.tone}`}>{pillar.n}</span><h3 className="mt-4 font-heading text-[21px] font-extrabold leading-[1.15] text-brand-coffee">{pillar.title}</h3><p className="mt-2.5 font-sans text-[14px] leading-[1.6] text-brand-coffee/[0.75]">{pillar.body}</p></div>)}</div></section>
 
     <section className="container-page pb-14"><div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><span className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-terracotta">{copy.catalogEyebrow}</span><h2 className="mt-2 font-heading text-3xl font-extrabold sm:text-4xl lg:text-[44px]">{copy.catalogTitle}</h2></div><Link href="/shop" className={`border-2 border-brand-coffee bg-brand-cream px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-coffee ${BTN_FOCUS}`}>{copy.catalogCta} →</Link></div>
-      {catalogResult.unavailable ? <div className="border-2 border-brand-coffee bg-brand-cream p-10 text-center font-heading text-2xl font-extrabold text-brand-coffee">{catalogCopy.unavailable}</div> : products.length === 0 ? <div className="border-2 border-brand-coffee bg-brand-cream p-10 text-center font-heading text-2xl font-extrabold text-brand-coffee">{catalogCopy.coming}</div> : <div className="grid gap-5 sm:grid-cols-2">{products.map((product) => {
+      {catalogResult.unavailable ? <div className="border-2 border-brand-coffee bg-brand-cream p-10 text-center font-heading text-2xl font-extrabold text-brand-coffee">{catalogCopy.unavailable}</div> : products.length === 0 ? (
+        <div className="border-2 border-brand-coffee bg-brand-cream p-10 text-center text-brand-coffee">
+          <h3 className="font-heading text-2xl font-extrabold">{catalogCopy.incomingTitle}</h3>
+          <p className="mt-2 font-sans text-base">{catalogCopy.incomingBody}</p>
+        </div>
+      ) : <div className="grid gap-5 sm:grid-cols-2">{products.map((product) => {
         const minPrice = Math.min(...product.variants.map((variant) => variant.priceOre));
         const variantLabels = Array.from(new Set(product.variants.map((variant) => localizeGrind(variant.grind, locale)).filter(Boolean)));
         return <article key={product.id} className="flex flex-col border-2 border-brand-coffee bg-brand-cream"><span className="bg-brand-coffee px-5 py-2.5 font-sans text-[10px] font-bold uppercase tracking-[0.16em] text-brand-cream">{product.category?.name ?? catalogCopy.variants}</span><div className="flex flex-1 flex-col p-6"><h3 className="font-heading text-[26px] font-extrabold leading-none text-brand-coffee">{product.name}</h3><p className="mt-2 font-sans text-[10.5px] font-bold uppercase tracking-[0.16em] text-brand-coffee/55">{variantLabels.join(" · ")}</p>{product.description && <p className="mt-3.5 font-sans text-[14px] leading-[1.6] text-brand-coffee/[0.78]">{product.description}</p>}<div className="flex-1" /><div className="mt-6 flex items-center justify-between gap-3 border-t-2 border-brand-coffee pt-4"><span className="font-heading text-[16px] font-extrabold text-brand-coffee">{catalogCopy.from} {formatNok(minPrice, locale)}</span><Link href={`/shop/${product.slug}`} className={`bg-brand-coffee px-4 py-3 font-sans text-[10.5px] font-bold uppercase tracking-[0.12em] text-brand-cream ${BTN_FOCUS}`}>{catalogCopy.view}</Link></div></div></article>;

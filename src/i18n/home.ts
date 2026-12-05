@@ -12,7 +12,7 @@ export const HOME_COPY = {
     primaryCta: "Utforsk kaffen vår",
     secondaryCta: "Slik jobber vi",
     farmsTitle: "Våre familiegårder",
-    farmsMeta: "Agustín Codazzi · 900–1 800 moh · 100 % Arabica",
+    farmsMeta: "Agustín Codazzi · 900–2 200 moh · 100 % Arabica",
     pillarsEyebrow: "Slik gjør vi det",
     pillarsTitle: "Fra frø til kopp — uten mellomledd",
     catalogEyebrow: "Utvalget",
@@ -33,7 +33,7 @@ export const HOME_COPY = {
     primaryCta: "Explore our coffee",
     secondaryCta: "How we work",
     farmsTitle: "Our family farms",
-    farmsMeta: "Agustín Codazzi · 900–1,800 m a.s.l. · 100% Arabica",
+    farmsMeta: "Agustín Codazzi · 900–2,200 m a.s.l. · 100% Arabica",
     pillarsEyebrow: "How we do it",
     pillarsTitle: "From seed to cup — without intermediaries",
     catalogEyebrow: "Our selection",
@@ -44,8 +44,8 @@ export const HOME_COPY = {
       {
         n: "01",
         tone: "bg-brand-terracotta text-brand-cream",
-        title: "Grown by us",
-        body: "We do not buy anonymous coffee lots. We care for every coffee tree on our family farms in Agustín Codazzi, from 900–1,300 metres and up to 1,800 metres above sea level.",
+        title: "Grown by our family",
+        body: "We do not buy anonymous coffee lots. Our family grows coffee on its own farms in Agustín Codazzi, between 900 and 2,200 metres above sea level.",
       },
       {
         n: "02",
@@ -96,7 +96,7 @@ export const HOME_COPY = {
     primaryCta: "Descubre nuestro café",
     secondaryCta: "Así trabajamos",
     farmsTitle: "Nuestras fincas familiares",
-    farmsMeta: "Agustín Codazzi · 900–1.800 m s. n. m. · 100 % arábica",
+    farmsMeta: "Agustín Codazzi · 900–2.200 m s. n. m. · 100 % arábica",
     pillarsEyebrow: "Así lo hacemos",
     pillarsTitle: "De la semilla a la taza — sin intermediarios",
     catalogEyebrow: "La selección",
@@ -107,8 +107,8 @@ export const HOME_COPY = {
       {
         n: "01",
         tone: "bg-brand-terracotta text-brand-cream",
-        title: "Cultivado por nosotros",
-        body: "No compramos lotes anónimos. Cuidamos cada cafeto en las fincas de nuestra familia en Agustín Codazzi, desde los 900–1.300 hasta los 1.800 metros sobre el nivel del mar.",
+        title: "Cultivados por nuestra familia",
+        body: "No compramos lotes anónimos. Nuestra familia cultiva café en sus propias fincas de Agustín Codazzi, entre los 900 y los 2.200 metros sobre el nivel del mar.",
       },
       {
         n: "02",

@@ -5,20 +5,20 @@ import { getRequestLocale } from "@/i18n/server";
 const SEASONAL_COPY = {
   no: {
     imageAlt: "Sesongens kaffe fra Serranía del Perijá",
-    eyebrow: "Sesongens parti · uke 36",
+    eyebrow: "Sesongens kaffepartier · Etter 20. desember",
     headingBefore: "Høsten er tilbake i",
-    lead: "Årets bærtørkede partier er nybrente — plomme, kakao og et hint av jasmin.",
+    lead: "De kommende kaffepartiene fra Perijá er vasket. Vi gir beskjed når de blir tilgjengelige.",
     shopCta: "Smak sesongen",
-    traceability: "Fra jorda i Cesar til posen din — sporbar hele veien",
+    traceability: "Fra jorda i Agustín Codazzi i Colombia til posen din – sporbar hele veien",
     originCta: "Utforsk opprinnelsen",
   },
   en: {
     imageAlt: "This season's coffee from Serranía del Perijá",
-    eyebrow: "Seasonal lot · week 36",
+    eyebrow: "Seasonal lots · After 20 December",
     headingBefore: "The harvest is back in",
-    lead: "This year's natural-process lots are freshly roasted — plum, cocoa and a hint of jasmine.",
+    lead: "The upcoming lots from Perijá are washed-process coffees. We’ll announce when they’re available.",
     shopCta: "Taste the season",
-    traceability: "From the soil in Cesar to your bag — traceable all the way",
+    traceability: "From the land of Agustín Codazzi, Colombia, to your bag — traceable every step of the way",
     originCta: "Explore the origin",
     benefits: [
       {
@@ -46,11 +46,11 @@ const SEASONAL_COPY = {
   },
   es: {
     imageAlt: "El café de temporada de la Serranía del Perijá",
-    eyebrow: "Lote de temporada · semana 36",
+    eyebrow: "Lotes de temporada · Después del 20 de diciembre",
     headingBefore: "La cosecha vuelve al",
-    lead: "Los lotes de proceso natural de este año están recién tostados: ciruela, cacao y un toque de jazmín.",
+    lead: "Los próximos lotes de café del Perijá son de proceso lavado. Informaremos cuándo estarán disponibles.",
     shopCta: "Prueba la temporada",
-    traceability: "De la tierra del Cesar a tu bolsa — trazable en cada paso",
+    traceability: "De las tierras de Agustín Codazzi, en Colombia, a tu bolsa — trazable en cada paso",
     originCta: "Descubre el origen",
     benefits: [
       {

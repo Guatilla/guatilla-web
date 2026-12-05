@@ -1,4 +1,4 @@
-import Image from "next/image";
+import DirectTradeCarousel from "./DirectTradeCarousel";
 import Link from "@/components/LocalizedLink";
 import { getRequestLocale } from "@/i18n/server";
 
@@ -6,29 +6,23 @@ const DIRECT_TRADE_COPY = {
   no: {
     eyebrow: "Direkte handel",
     headingBefore: "Vi kjenner alle som dyrker kaffen — det er",
-    headingEmphasis: "familien vår",
-    body: "Kaffebransjen har ofte lange verdikjeder der sporbarheten tilbake til menneskene bak kaffen går tapt. Hos Guatilla kjenner vi dem som sår, høster og foredler kaffen — fordi de er vår egen familie. Slik bringer vi varmen og engasjementet fra Colombia direkte inn i norsk kaffekultur.",
+    headingEmphasis: "familien og naboene våre",
+    body: "Kaffebransjen har ofte lange verdikjeder der sporbarheten tilbake til menneskene bak kaffen går tapt. Hos Guatilla kjenner vi dem som sår, høster og foredler kaffen — fordi de er familien og naboene våre. Slik bringer vi varmen og engasjementet fra Colombia direkte inn i norsk kaffekultur.",
     cta: "Les vår historie",
-    imageAlt:
-      "Familien vår foredler kaffen ved tørrmøllen i Agustín Codazzi",
   },
   en: {
     eyebrow: "Direct trade",
     headingBefore: "We know everyone who grows the coffee — they are",
-    headingEmphasis: "our family",
-    body: "The coffee industry often has long value chains where traceability back to the people behind the coffee gets lost. At Guatilla, we know the people who sow, harvest and process it — because they are our own family. This is how we bring the warmth and dedication of Colombia directly into Norwegian coffee culture.",
+    headingEmphasis: "our family and our neighbours",
+    body: "The coffee industry often has long value chains where traceability back to the people behind the coffee gets lost. At Guatilla, we know the people who sow, harvest and process it — because they are our family and our neighbours. This is how we bring the warmth and dedication of Colombia directly into Norwegian coffee culture.",
     cta: "Read our story",
-    imageAlt:
-      "Our family processes coffee at the dry mill in Agustín Codazzi",
   },
   es: {
     eyebrow: "Comercio directo",
     headingBefore: "Conocemos a todos los que cultivan el café: son",
-    headingEmphasis: "nuestra familia",
-    body: "La industria del café suele tener largas cadenas de valor en las que se pierde la trazabilidad hasta las personas que están detrás del café. En Guatilla conocemos a quienes siembran, cosechan y procesan el café porque son nuestra propia familia. Así llevamos el calor y el compromiso de Colombia directamente a la cultura cafetera noruega.",
+    headingEmphasis: "nuestra familia y nuestros vecinos",
+    body: "La industria del café suele tener largas cadenas de valor en las que se pierde la trazabilidad hasta las personas que están detrás del café. En Guatilla conocemos a quienes siembran, cosechan y procesan el café porque son nuestra familia y nuestros vecinos. Así llevamos el calor y el compromiso de Colombia directamente a la cultura cafetera noruega.",
     cta: "Conoce nuestra historia",
-    imageAlt:
-      "Nuestra familia procesa el café en la trilladora de Agustín Codazzi",
   },
 } as const;
 
@@ -61,6 +55,18 @@ const CSS = `
 .dt-link { align-self:flex-start; background:${INK}; color:${CREAM}; padding:17px 26px; font-family:${F_MONO}; font-weight:700; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; }
 .dt-link:hover { color:${ON_DARK}; }
 .dt-photo { order:2; flex:1 1 460px; min-width:0; position:relative; min-height:min(400px,42vw); background:${WARM}; }
+
+.dt-picture { position:absolute; inset:0 0 51px; }
+.dt-caption-bar { position:absolute; inset:auto 0 0; height:51px; display:grid; align-content:center; justify-items:center; padding:2px 6px; background:var(--brand-coffee); color:var(--brand-cream); }
+.dt-caption { margin:0; font-family:var(--font-karla), system-ui, sans-serif; font-size:13px; font-weight:500; line-height:1.3; }
+.dt-photo-controls { display:flex; align-items:center; gap:1px; }
+.dt-photo-controls button { min-height:30px; cursor:pointer; }
+.dt-photo-controls button:focus-visible { outline:2px solid var(--brand-cream); outline-offset:-2px; }
+.dt-dot { display:grid; width:28px; place-items:center; }
+.dt-dot::before { content:""; width:10px; height:10px; border:1px solid var(--brand-cream); border-radius:50%; }
+.dt-dot[aria-current="true"]::before { background:var(--brand-gold); }
+.dt-play { border-left:1px solid rgba(247,248,250,.55); padding-inline:7px; font:700 10px/1 var(--font-space-mono), ui-monospace, monospace; letter-spacing:.04em; }
+.dt-play:disabled { opacity:.85; cursor:default; }
 
 @media (max-width: 860px) {
   .dt-row { flex-direction:column; }
@@ -101,15 +107,7 @@ export default async function DirectTrade() {
             </Link>
           </div>
 
-          <div className="dt-photo">
-            <Image
-              src="/assets/trilladora-arbeid.jpg"
-              alt={copy.imageAlt}
-              fill
-              sizes="(max-width: 860px) 100vw, 55vw"
-              style={{ objectFit: "cover", objectPosition: "center 15%" }}
-            />
-          </div>
+          <DirectTradeCarousel />
         </div>
       </div>
     </section>

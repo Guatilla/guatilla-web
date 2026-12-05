@@ -16,18 +16,25 @@ import { stripLocaleFromPathname } from "@/i18n/config";
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-coffee focus-visible:ring-offset-2 focus-visible:ring-offset-brand-cream";
 
-function Logo({ small = false }: { small?: boolean }) {
+function Logo({ small, label }: { small: boolean; label: string }) {
+  const size = small ? "h-9 w-9" : "h-11 w-11";
+  const imageSize = small ? "w-[60px] lg:w-[63px]" : "w-[72px] lg:w-[82px]";
+  const labelOffset = small ? "left-[68px] lg:left-[71px]" : "left-[80px] lg:left-[90px]";
   return (
-    <Image
-      src="/guatilla-emblem.webp"
-      alt="Kaffe Guatilla"
-      width={88}
-      height={82}
-      priority
-      className={`object-contain motion-safe:transition-all ${
-        small ? "h-9 w-9" : "h-11 w-11"
-      }`}
-    />
+    <span className={"relative block shrink-0 " + size}>
+      <Image
+        src="/assets/kaffe-guatilla-logo-p1.png"
+        alt=""
+        width={800}
+        height={748}
+        sizes={small ? "(min-width: 1024px) 63px, 60px" : "(min-width: 1024px) 82px, 72px"}
+        priority
+        className={"absolute left-0 top-1/2 h-auto max-w-none -translate-y-1/2 " + imageSize}
+      />
+      <span className={"absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-sans text-xs font-semibold leading-none text-brand-coffee " + labelOffset}>
+        {label}
+      </span>
+    </span>
   );
 }
 
@@ -144,10 +151,10 @@ export default function Navbar() {
           <Link
             href={SITE_ROUTES.home}
             onMouseEnter={() => setIsMenuOpen(false)}
-            aria-label={copy.accessibility.home}
+            aria-label={copy.accessibility.homeLink + " · Kaffe Guatilla"}
             className={`flex shrink-0 items-center ${FOCUS_RING}`}
           >
-            <Logo small={scrolled} />
+            <Logo small={scrolled} label={copy.accessibility.homeLink} />
           </Link>
 
           {/* left optical spacer */}

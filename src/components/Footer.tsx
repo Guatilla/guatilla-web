@@ -107,13 +107,17 @@ export default function Footer() {
               aria-label={copy.accessibility.home}
               className={`flex items-center gap-3 ${FOCUS}`}
             >
-              <Image
-                src="/guatilla-emblem.webp"
-                alt=""
-                width={48}
-                height={48}
-                className="h-10 w-10 shrink-0 object-contain"
-              />
+              <span className="relative isolate block w-[72px] shrink-0 min-[620px]:w-20">
+                <span aria-hidden="true" className="absolute left-[53%] top-[53.5%] -z-10 aspect-square w-[68%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-linen" />
+                <Image
+                  src="/assets/kaffe-guatilla-logo-p1.png"
+                  alt=""
+                  width={800}
+                  height={748}
+                  sizes="(min-width: 620px) 80px, 72px"
+                  className="block h-auto w-full"
+                />
+              </span>
               <span className="font-heading text-[22px] font-extrabold italic leading-none text-brand-cream">
                 Kaffe Guatilla
               </span>
@@ -154,7 +158,7 @@ export default function Footer() {
           </p>
           <div className="flex gap-2.5">
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/kaffeguatilla/"
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
@@ -163,14 +167,29 @@ export default function Footer() {
               <IgIcon />
             </a>
             <a
-              href="https://facebook.com"
+              href="https://www.facebook.com/profile.php?id=100090938266173"
               target="_blank"
               rel="noreferrer"
-              aria-label="Facebook"
+              aria-label="Facebook · Kaffe Guatilla"
               className={`flex h-[30px] w-[30px] items-center justify-center border-[1.5px] border-brand-cream text-brand-cream transition-colors hover:border-brand-gold hover:text-brand-gold motion-reduce:transition-none ${FOCUS}`}
             >
               <FbIcon />
             </a>
+            {[
+              { label: "FINN", href: "https://www.finn.no/profile/ads?userId=1063000714" },
+              { label: "LinkedIn", href: "https://www.linkedin.com/in/kaffe-guatilla-a18208234/" },
+            ].map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label + " · Kaffe Guatilla"}
+                className={"flex h-[30px] min-w-[46px] items-center justify-center border-[1.5px] border-brand-cream px-2 font-mono text-[10.5px] font-bold text-brand-cream transition-colors hover:border-brand-gold hover:text-brand-gold motion-reduce:transition-none " + FOCUS}
+              >
+                {label}
+              </a>
+            ))}
           </div>
         </div>
       </div>

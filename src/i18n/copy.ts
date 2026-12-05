@@ -26,6 +26,7 @@ export const SHARED_COPY = {
       openMenu: "Åpne meny",
       closeMenu: "Lukk meny",
       home: "Kaffe Guatilla — forsiden",
+      homeLink: "Gå til forsiden",
       search: "Søk etter kaffe",
       cart: "Handlekurv",
       cartWithItems: (count: number) => `Handlekurv, ${count} varer`,
@@ -88,6 +89,7 @@ export const SHARED_COPY = {
       openMenu: "Open menu",
       closeMenu: "Close menu",
       home: "Kaffe Guatilla — home",
+      homeLink: "Go to home page",
       search: "Search for coffee",
       cart: "Shopping cart",
       cartWithItems: (count: number) =>
@@ -151,6 +153,7 @@ export const SHARED_COPY = {
       openMenu: "Abrir menú",
       closeMenu: "Cerrar menú",
       home: "Kaffe Guatilla — inicio",
+      homeLink: "Ir al inicio",
       search: "Buscar café",
       cart: "Carrito",
       cartWithItems: (count: number) =>
