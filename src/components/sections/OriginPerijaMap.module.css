@@ -1,0 +1,75 @@
+.section {
+  border-top: 6px solid var(--brand-navy);
+  padding: clamp(16px, 3.5vw, 35px);
+  background: var(--brand-linen);
+  color: var(--brand-navy);
+  font: 16px/1.48 var(--font-outfit), system-ui, sans-serif;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #9b412c;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.title {
+  margin: 9px 0;
+  letter-spacing: -0.028em;
+  font: 700 clamp(30px, 5vw, 48px)/1.05 Georgia, serif;
+}
+
+.intro { margin: 0; max-width: 68ch; }
+
+.maps {
+  display: grid;
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.28fr);
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.figure { margin: 0; min-width: 0; background: var(--brand-cream); border: 1px solid #afbacb; }
+.figure figcaption { min-height: 44px; padding: 10px 11px; font-size: 14px; font-weight: 700; }
+.map { background: #e6f1f5; }
+.map svg { display: block; width: 100%; height: auto; }
+.water { fill: #e6f1f5; }
+.adjacent { fill: #e6e8e4; stroke: #929ca5; }
+.colombia { fill: #fcf8ec; stroke: #5c6a7a; }
+.cesar { fill: #72c4c7; stroke: #35616e; }
+
+.place, .mutedPlace {
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+.place { fill: #0e2951; font: 700 17px var(--font-outfit), system-ui, sans-serif; stroke: #f7f8fa; stroke-width: 2.6; }
+.mutedPlace { fill: #4f6271; font: 600 14px var(--font-outfit), system-ui, sans-serif; stroke: #edf4f5; stroke-width: 2.5; }
+.mountainLabel { fill: #254954; }
+.mountainLeader { fill: none; stroke: #35616e; stroke-width: 1.5; }
+.cityDot { fill: #a4452d; stroke: #fff; stroke-width: 2; }
+.contextDot { fill: #466075; stroke: #fff; stroke-width: 1.4; }
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0 0;
+  font-size: 12px;
+  color: #47576e;
+}
+
+.dot { flex: 0 0 8px; height: 8px; border-radius: 50%; background: #a4452d; }
+.credit { margin-inline-start: auto; }
+.credit a { text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 570px) {
+  .maps { grid-template-columns: minmax(0, 1fr); }
+  .place { font-size: 19px; }
+  .mutedPlace { font-size: 17px; }
+  .region .place { font-size: 23px; }
+  .region .mutedPlace { font-size: 22px; }
+  .credit { flex-basis: 100%; margin-inline-start: 0; }
+}
