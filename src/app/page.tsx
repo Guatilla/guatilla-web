@@ -59,10 +59,25 @@ export default async function Home() {
   const catalogCopy = CATALOG_COPY[locale];
 
   return <div className="bg-brand-linen">
-    <section className="bg-brand-linen"><div className="container-page pb-12 pt-16 lg:pb-14 lg:pt-[72px]"><div className="grid gap-8 min-[880px]:grid-cols-[1.12fr_0.88fr] min-[880px]:gap-10">
-      <div className="flex flex-col"><span className="self-start bg-brand-gold px-3.5 py-2 font-sans text-[10.5px] font-bold uppercase tracking-[0.16em] text-brand-coffee">{copy.heroEyebrow}</span><h1 className="mt-6 font-heading text-[38px] font-extrabold leading-[0.98] tracking-[-0.035em] text-brand-coffee [text-wrap:balance] min-[560px]:text-[48px] min-[900px]:text-[56px] min-[1100px]:text-[68px]">{copy.heroBefore} <span className="inline-block -rotate-[1.2deg] bg-brand-terracotta-dark px-3 pb-1 italic text-brand-cream">{copy.heroEmphasis}</span> {copy.heroAfter}</h1><p className="mt-6 max-w-[46ch] font-sans text-[16px] leading-[1.6] text-brand-coffee/[0.78] min-[900px]:text-[17px]">{copy.heroBody}</p><div className="min-[880px]:flex-1" /><div className="mt-8 flex flex-col self-start border-2 border-brand-coffee min-[480px]:flex-row lg:mt-10"><Link href="/shop" className={`bg-brand-coffee px-7 py-[18px] text-center font-sans text-[11.5px] font-bold uppercase tracking-[0.12em] text-brand-cream ${BTN_FOCUS}`}>{copy.primaryCta}</Link><Link href="/kaffe" className={`border-t-2 border-brand-coffee bg-brand-linen px-7 py-[18px] text-center font-sans text-[11.5px] font-bold uppercase tracking-[0.12em] text-brand-coffee min-[480px]:border-l-2 min-[480px]:border-t-0 ${BTN_FOCUS}`}>{copy.secondaryCta} →</Link></div></div>
-      <div className="flex flex-col gap-[2px] border-2 border-brand-coffee bg-brand-coffee"><div className="relative min-h-[260px] flex-1 overflow-hidden min-[880px]:min-h-[330px]"><HeroFarmCarousel /></div><div className="bg-brand-coffee px-6 py-[22px] text-brand-cream"><p className="font-heading text-[26px] font-extrabold italic leading-none">{copy.farmsTitle}</p><p className="mt-1.5 font-sans text-[13.5px] leading-[1.45]">{copy.farmsMeta}</p></div><div className="brand-textile-band h-4" aria-hidden="true" /></div>
-    </div></div></section>
+    <section className="bg-brand-linen">
+      <div className="container-page pb-12 pt-6 min-[880px]:pt-16 lg:pb-14 lg:pt-[72px]">
+        <div className="grid min-[880px]:grid-cols-[1.12fr_0.88fr] min-[880px]:gap-10">
+          <div className="contents min-[880px]:flex min-[880px]:flex-col">
+            <span className="order-1 w-fit self-start bg-brand-gold px-3.5 py-2 font-sans text-[10.5px] font-bold uppercase tracking-[0.16em] text-brand-coffee min-[880px]:order-none">{copy.heroEyebrow}</span>
+            <h1 className="order-2 mt-3 font-heading text-[32px] font-extrabold leading-[0.98] tracking-[-0.035em] text-brand-coffee [text-wrap:balance] min-[360px]:text-[38px] min-[560px]:text-[48px] min-[880px]:order-none min-[880px]:mt-6 min-[900px]:text-[56px] min-[1100px]:text-[68px]">{copy.heroBefore} <span className="inline-block -rotate-[1.2deg] bg-brand-terracotta-dark px-3 pb-1 italic text-brand-cream">{copy.heroEmphasis}</span> {copy.heroAfter}</h1>
+            <p className="order-5 mt-6 max-w-[46ch] font-sans text-[16px] leading-[1.6] text-brand-coffee/[0.78] min-[880px]:order-none min-[900px]:text-[17px]">{copy.heroBody}</p>
+            <div className="hidden min-[880px]:block min-[880px]:flex-1" />
+            <div className="order-3 mt-4 flex max-w-full self-start justify-self-start border-2 border-brand-coffee min-[880px]:order-none min-[880px]:mt-8 lg:mt-10">
+              <Link href="/shop" className={`flex items-center justify-center bg-brand-coffee px-3 py-3.5 text-center font-sans text-[10.5px] font-bold uppercase tracking-[0.12em] text-brand-cream min-[480px]:px-7 min-[480px]:py-[18px] min-[480px]:text-[11.5px] ${BTN_FOCUS}`}>{copy.primaryCta}</Link>
+              <Link href="/kaffe" className={`flex items-center justify-center border-l-2 border-brand-coffee bg-brand-linen px-3 py-3.5 text-center font-sans text-[10.5px] font-bold uppercase tracking-[0.12em] text-brand-coffee min-[480px]:px-7 min-[480px]:py-[18px] min-[480px]:text-[11.5px] ${BTN_FOCUS}`}>{copy.secondaryCta} →</Link>
+            </div>
+          </div>
+          <div className="order-4 mt-4 flex min-[880px]:order-none min-[880px]:mt-0">
+            <HeroFarmCarousel farmTitle={copy.farmsTitle} farmDescription={copy.farmsMeta} />
+          </div>
+        </div>
+      </div>
+    </section>
 
     <OriginPerijaMap locale={locale} />
 
