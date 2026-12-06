@@ -69,7 +69,7 @@ export default async function Home() {
             <div className="hidden min-[880px]:block min-[880px]:flex-1" />
             <div className="order-3 mt-4 flex max-w-full self-start justify-self-start border-2 border-brand-coffee min-[880px]:order-none min-[880px]:mt-8 lg:mt-10">
               <Link href="/shop" className={`flex items-center justify-center bg-brand-coffee px-3 py-3.5 text-center font-sans text-[10.5px] font-bold uppercase tracking-[0.12em] text-brand-cream min-[480px]:px-7 min-[480px]:py-[18px] min-[480px]:text-[11.5px] ${BTN_FOCUS}`}>{copy.primaryCta}</Link>
-              <Link href="/kaffe" className={`flex items-center justify-center border-l-2 border-brand-coffee bg-brand-linen px-3 py-3.5 text-center font-sans text-[10.5px] font-bold uppercase tracking-[0.12em] text-brand-coffee min-[480px]:px-7 min-[480px]:py-[18px] min-[480px]:text-[11.5px] ${BTN_FOCUS}`}>{copy.secondaryCta} →</Link>
+              <Link href="/origen" className={`flex items-center justify-center border-l-2 border-brand-coffee bg-brand-linen px-3 py-3.5 text-center font-sans text-[10.5px] font-bold uppercase tracking-[0.12em] text-brand-coffee min-[480px]:px-7 min-[480px]:py-[18px] min-[480px]:text-[11.5px] ${BTN_FOCUS}`}>{copy.secondaryCta} →</Link>
             </div>
           </div>
           <div className="order-4 mt-4 flex min-[880px]:order-none min-[880px]:mt-0">
