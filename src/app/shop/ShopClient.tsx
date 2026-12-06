@@ -11,7 +11,8 @@ import {
   localizeVariantName,
 } from "@/i18n/products";
 import { formatNok } from "@/lib/money";
-import { getVariantDisplaySlot } from "@/lib/catalogImages";
+import { monserrate202601Copy } from "@/i18n/monserrate202601";
+import { getMonserrate202601Package, getVariantDisplaySlot, MONSERRATE_202601_LOT_ID, MONSERRATE_202601_PRODUCT_SLUG } from "@/lib/catalogImages";
 import type {
   StorefrontCatalogProduct,
   StorefrontCatalogVariant,
@@ -140,6 +141,10 @@ export default function ShopClient({
       (!weight || variant.weightGrams === Number(weight)),
   );
 
+  const lotCopy = monserrate202601Copy[locale];
+  const monserrateVisible = filtered.some(({ product }) => product.slug === MONSERRATE_202601_PRODUCT_SLUG);
+  const fillsLastRow = filtered.length === 4 && filtered.every(({ product }) => product.slug === MONSERRATE_202601_PRODUCT_SLUG);
+
   return (
     <main className="shop-db">
       <style>{`
@@ -166,6 +171,14 @@ export default function ShopClient({
         .shop-db__add{border:2px solid #2e2018;background:#2e2018;color:#fff7ef;padding:12px 14px;font:700 9px var(--font-space-mono);letter-spacing:.09em;text-transform:uppercase;cursor:pointer}.shop-db__add:disabled{cursor:not-allowed;opacity:.55}
         .shop-db__empty{grid-column:1/-1;border:2px solid #2e2018;background:#f2e6d8;padding:clamp(36px,7vw,80px);text-align:center}.shop-db__empty h2{font:800 32px var(--font-bitter);margin:0 0 10px}.shop-db__empty p{margin:auto;max-width:48ch;line-height:1.6}
         @media(max-width:1200px){.shop-db__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:820px){.shop-db__body{grid-template-columns:1fr}.shop-db__filters{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.shop-db__reset{grid-column:1/-1}}@media(max-width:560px){.shop-db__grid,.shop-db__filters{grid-template-columns:1fr}.shop-db__reset{grid-column:auto}.shop-db__foot{align-items:stretch;flex-direction:column}.shop-db__add{width:100%}}
+        .shop-db__image--package img,.shop-db__card:hover .shop-db__image--package img{object-fit:contain;transform:none}
+        .shop-db__story{min-width:0;overflow:hidden;background:var(--brand-linen);border:2px solid var(--brand-navy);color:var(--brand-navy)}
+        .shop-db__story--wide{grid-column:span 2}
+        .shop-db__story-photo{position:relative;aspect-ratio:1000/570;background:var(--brand-linen)}
+        .shop-db__story-photo img{object-fit:cover;object-position:center 48%}
+        .shop-db__story-body{padding:16px;display:grid;gap:7px}
+        .shop-db__story h2{font:800 20px var(--font-bitter);margin:0}
+        @media(max-width:1200px){.shop-db__story--wide{grid-column:auto}}
         @media(prefers-reduced-motion:reduce){.shop-db__image img{transition:none}}
       `}</style>
       <header className="shop-db__hero">
@@ -190,7 +203,27 @@ export default function ShopClient({
             </aside>
             <section>
               <p className="shop-db__meta">{copy.showing(filtered.length, listings.length)}</p>
-              {filtered.length === 0 ? <div className="shop-db__empty"><p>{copy.noMatch}</p></div> : <div className="shop-db__grid">{filtered.map((listing) => <ProductCard key={listing.variant.id} listing={listing} />)}</div>}
+              {filtered.length === 0 ? (
+                <div className="shop-db__empty"><p>{copy.noMatch}</p></div>
+              ) : (
+                <div className="shop-db__grid">
+                  {filtered.map((listing) => <ProductCard key={listing.variant.id} listing={listing} />)}
+                  {monserrateVisible && (
+                    <article className={fillsLastRow ? "shop-db__story shop-db__story--wide" : "shop-db__story"}>
+                      <div className="shop-db__story-photo">
+                        <Image src="/assets/lote-202604-monserrate-cabalgata.webp" alt={lotCopy.photoAlt} fill sizes="(max-width: 560px) 100vw, 50vw" />
+                      </div>
+                      <div className="shop-db__story-body">
+                        <p className="shop-db__category">{lotCopy.lot} {MONSERRATE_202601_LOT_ID} · F6</p>
+                        <h2>Jennifer Pérez · Finca Monserrate</h2>
+                        <p>Agustín Codazzi, Cesar, Colombia</p>
+                        <p><strong>{lotCopy.total}</strong></p>
+                        <p>{lotCopy.shared}</p>
+                      </div>
+                    </article>
+                  )}
+                </div>
+              )}
             </section>
           </>
         )}
@@ -211,8 +244,13 @@ function ProductCard({ listing }: { listing: CatalogListing }) {
   const { product, variant, toneIndex } = listing;
   const variantName = localizeVariantName(variant, locale);
   const href = `/shop/${product.slug}?variant=${encodeURIComponent(variant.id)}`;
-  const tone = CARD_TONES[toneIndex % CARD_TONES.length];
-  const textColor = tone === "#dda83a" ? "#2e2018" : "#fff7ef";
+  const packaging = getMonserrate202601Package(product.slug, variant);
+  const tone = packaging
+    ? (packaging.grind === "whole" ? "var(--brand-aqua)" : "var(--brand-navy)")
+    : CARD_TONES[toneIndex % CARD_TONES.length];
+  const textColor = packaging
+    ? (packaging.grind === "whole" ? "var(--brand-navy)" : "var(--brand-cream)")
+    : (tone === "#dda83a" ? "#2e2018" : "#fff7ef");
 
   function handleAdd() {
     if (!variant.inStock) return;
@@ -223,10 +261,11 @@ function ProductCard({ listing }: { listing: CatalogListing }) {
 
   return <article className="shop-db__card">
     <div className="shop-db__cardhead" style={{ background: tone, color: textColor }}><h2>{variantName}</h2><span>{product.category?.name ?? "Kaffe Guatilla"}</span></div>
-    <Link className="shop-db__image" href={href} aria-label={`${product.name} · ${variantName}`}><Image src={variant.image} alt={`${product.name} · ${variantName}`} fill loading={toneIndex === 0 ? "eager" : "lazy"} sizes="(max-width: 560px) 100vw, (max-width: 1200px) 50vw, 28vw" /></Link>
+    <Link className={packaging ? "shop-db__image shop-db__image--package" : "shop-db__image"} href={href} aria-label={`${product.name} · ${variantName}`}><Image src={variant.image} alt={`${product.name} · ${variantName}`} fill loading={toneIndex === 0 ? "eager" : "lazy"} sizes="(max-width: 560px) 100vw, (max-width: 1200px) 50vw, 28vw" /></Link>
     <div className="shop-db__cardbody">
       {product.category && <span className="shop-db__category">{product.category.name}</span>}
       <h3>{product.name}</h3>
+      {packaging && <p className="shop-db__category">{monserrate202601Copy[locale].lot} {MONSERRATE_202601_LOT_ID}</p>}
       {product.description && <p>{product.description}</p>}
     </div>
     <div className="shop-db__foot"><span className="shop-db__price">{variant.inStock ? formatNok(variant.priceOre, locale) : copy.soldOut}</span><button className="shop-db__add" type="button" disabled={!variant.inStock} onClick={handleAdd}>{added ? copy.added : variant.inStock ? copy.add : copy.soldOut}</button></div>
