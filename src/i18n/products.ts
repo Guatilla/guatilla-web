@@ -4,6 +4,8 @@ import type {
 } from "@/types/catalog";
 import type { Locale } from "./config";
 
+const MONSERRATE_202601_PRODUCT_SLUG = "guatilla-excelso-f6-monserrate";
+
 type ProductTranslation = {
   name?: string;
   description?: string;
@@ -15,10 +17,10 @@ const PRODUCT_TRANSLATIONS: Partial<
   Record<Exclude<Locale, "no">, Record<string, ProductTranslation>>
 > = {
   en: {
-    "guatilla-excelso-f6-monserrate": {
+    [MONSERRATE_202601_PRODUCT_SLUG]: {
       name: "Guatilla Excelso F6 — Finca Monserrate",
       description:
-        "Washed Excelso coffee, F6 variety (100% arabica), from Finca Monserrate in the El Guamar Alto rural settlement, Agustín Codazzi, Colombia, grown at 1,600 metres above sea level. Directly exported by owner Jenifer Pérez Salen through Cafenlace.",
+        "Washed Excelso coffee, F6 variety (100% arabica), from Finca Monserrate in the El Guamar Alto rural settlement, Agustín Codazzi, Colombia, grown at 1,600 metres above sea level. Directly exported by owner Jennifer Pérez through Cafenlace.",
     },
     "montana-hele-bonner": { name: "Café de Montaña — Whole bean" },
     "montana-malt": { name: "Café de Montaña — Ground coffee" },
@@ -26,10 +28,10 @@ const PRODUCT_TRANSLATIONS: Partial<
     "especial-malt": { name: "Café Especial — Ground coffee" },
   },
   es: {
-    "guatilla-excelso-f6-monserrate": {
+    [MONSERRATE_202601_PRODUCT_SLUG]: {
       name: "Café Guatilla Excelso F6 — Finca Monserrate",
       description:
-        "Café Excelso lavado, variedad F6 (100 % arábica), de la Finca Monserrate en la vereda El Guamar Alto, Agustín Codazzi, Colombia, cultivado a 1.600 metros sobre el nivel del mar. Exportado directamente por su propietaria, Jenifer Pérez Salen, a través de Cafenlace.",
+        "Café Excelso lavado, variedad F6 (100 % arábica), de la Finca Monserrate en la vereda El Guamar Alto, Agustín Codazzi, Colombia, cultivado a 1.600 metros sobre el nivel del mar. Exportado directamente por su propietaria, Jennifer Pérez, a través de Cafenlace.",
     },
     "montana-hele-bonner": { name: "Café de Montaña — En grano" },
     "montana-malt": { name: "Café de Montaña — Molido" },
@@ -48,7 +50,11 @@ export function localizeCatalogProduct(
   locale: Locale,
 ): StorefrontCatalogProduct {
   const translation = translationFor(product.slug, locale);
-  return translation ? { ...product, ...translation } : product;
+  if (translation) return { ...product, ...translation };
+  if (product.slug !== MONSERRATE_202601_PRODUCT_SLUG) return product;
+
+  const description = product.description.replace(/Jenifer Pérez Salen|Jennifer Pérez Salen/g, "Jennifer Pérez");
+  return description === product.description ? product : { ...product, description };
 }
 
 export function localizeCatalogProducts(

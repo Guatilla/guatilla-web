@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "./LocalizedLink";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
-import { SITE_ROUTES } from "@/lib/routes";
+import { NAV_LINKS, SITE_ROUTES } from "@/lib/routes";
 import { useCart } from "./CartProvider";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { SHARED_COPY } from "@/i18n/copy";
@@ -29,12 +29,6 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const copy = SHARED_COPY[locale];
   const pathname = usePathname();
   const pathnameWithoutLocale = stripLocaleFromPathname(pathname);
-  const links = [
-    { href: "/kaffe", label: copy.nav.coffee },
-    { href: "/shop", label: copy.nav.shop },
-    { href: "/origen", label: copy.nav.origin },
-    { href: "/about", label: copy.nav.about },
-  ];
 
   if (!isOpen) return null;
 
@@ -116,7 +110,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
       {/* links — stacked; active on its olive patch */}
       <div className="flex grow flex-col gap-1.5 overflow-y-auto px-4 py-6">
-        {links.map((link) => {
+        {NAV_LINKS.map((link) => {
           const active =
             pathnameWithoutLocale === link.href ||
             pathnameWithoutLocale.startsWith(`${link.href}/`);
@@ -124,6 +118,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={active ? "page" : undefined}
               onClick={onClose}
               className={`${FOCUS_RING} px-4 py-3 font-heading text-2xl font-semibold ${
                 active
@@ -131,7 +126,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   : "text-brand-coffee"
               }`}
             >
-              {link.label}
+              {copy.nav[link.labelKey]}
             </Link>
           );
         })}

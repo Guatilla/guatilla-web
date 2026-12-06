@@ -4,23 +4,9 @@ export const SHARED_COPY = {
   no: {
     announcement: "Nettbutikken er under oppbygging — salget er ikke åpnet ennå",
     nav: {
-      coffee: "Kaffe",
       shop: "Butikk",
-      origin: "Opprinnelse",
-      about: "Om oss",
-    },
-    shopMenu: {
-      byQuality: "Etter kvalitet",
-      byFormat: "Etter format",
-      mountain: "Café de Montaña (Excelso)",
-      special: "Café Especial",
-      wholeBean: "Hele bønner",
-      ground: "Malt kaffe",
-      new: "Nyhet",
-      product: "Encuentro — Honey",
-      description:
-        "Honning, nøtter og krydder. Mikroparti fra Serranía del Perijá.",
-      cta: "Handle nå",
+      origin: "Fra gård til kopp",
+      about: "Vår historie",
     },
     accessibility: {
       openMenu: "Åpne meny",
@@ -67,23 +53,9 @@ export const SHARED_COPY = {
   en: {
     announcement: "Our online shop is under construction — sales are not open yet",
     nav: {
-      coffee: "Coffee",
       shop: "Shop",
-      origin: "Origin",
-      about: "About us",
-    },
-    shopMenu: {
-      byQuality: "By quality",
-      byFormat: "By format",
-      mountain: "Café de Montaña (Excelso)",
-      special: "Café Especial",
-      wholeBean: "Whole bean",
-      ground: "Ground coffee",
-      new: "New",
-      product: "Encuentro — Honey",
-      description:
-        "Honey, nuts and spices. A microlot from Serranía del Perijá.",
-      cta: "Shop now",
+      origin: "From farm to cup",
+      about: "Our story",
     },
     accessibility: {
       openMenu: "Open menu",
@@ -131,23 +103,9 @@ export const SHARED_COPY = {
   es: {
     announcement: "Nuestra tienda está en construcción — las ventas aún no están abiertas",
     nav: {
-      coffee: "Café",
       shop: "Tienda",
-      origin: "Origen",
-      about: "Nosotros",
-    },
-    shopMenu: {
-      byQuality: "Por calidad",
-      byFormat: "Por formato",
-      mountain: "Café de Montaña (Excelso)",
-      special: "Café Especial",
-      wholeBean: "En grano",
-      ground: "Café molido",
-      new: "Nuevo",
-      product: "Encuentro — Honey",
-      description:
-        "Miel, frutos secos y especias. Microlote de la Serranía del Perijá.",
-      cta: "Comprar ahora",
+      origin: "Origen y proceso",
+      about: "Nuestra historia",
     },
     accessibility: {
       openMenu: "Abrir menú",
