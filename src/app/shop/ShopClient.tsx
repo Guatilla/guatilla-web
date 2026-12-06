@@ -150,8 +150,8 @@ export default function ShopClient({
       <style>{`
         .shop-db{background:#fdf1e5;color:#4a382c;min-height:70vh;font-family:var(--font-karla),sans-serif}
         .shop-db *:focus-visible{outline:2px solid #2e2018;outline-offset:3px}
-        .shop-db__hero{background:#cf6549;color:#fff7ef;padding:clamp(38px,6vw,66px) 0;border-bottom:2px dashed #2e2018}
-        .shop-db__hero p{max-width:60ch;line-height:1.6;font-weight:600}.shop-db__eyebrow{font:700 11px var(--font-space-mono);letter-spacing:.18em;text-transform:uppercase;color:#2e2018}
+        .shop-db__hero{background:var(--brand-navy);color:var(--brand-cream);padding:clamp(38px,6vw,66px) 0;border-bottom:2px dashed #2e2018}
+        .shop-db__hero p{max-width:60ch;line-height:1.6;font-weight:600}.shop-db__eyebrow{font:700 11px var(--font-space-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--brand-aqua)}
         .shop-db h1{font:800 clamp(38px,6vw,62px)/.95 var(--font-bitter);margin:12px 0 18px}
         .shop-db__body{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding-top:46px;padding-bottom:72px;align-items:start}
         .shop-db__filters{display:flex;flex-direction:column;gap:14px;position:sticky;top:92px}
