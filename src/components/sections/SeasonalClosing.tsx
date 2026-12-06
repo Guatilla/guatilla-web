@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "@/components/LocalizedLink";
 import { getRequestLocale } from "@/i18n/server";
+import coffeeOfColombiaMark from "./cafe-de-colombia-positive.png";
 
 const SEASONAL_COPY = {
   no: {
@@ -11,6 +12,8 @@ const SEASONAL_COPY = {
     shopCta: "Smak sesongen",
     traceability: "Fra jorda i Agustín Codazzi i Colombia til posen din – sporbar hele veien",
     originCta: "Utforsk opprinnelsen",
+    coffeeOfColombia: "Kaffe fra Colombia",
+    coffeeOfColombiaAlt: "Offisiell Café de Colombia-logo med ®*",
   },
   en: {
     imageAlt: "This season's coffee from Serranía del Perijá",
@@ -20,6 +23,8 @@ const SEASONAL_COPY = {
     shopCta: "Taste the season",
     traceability: "From the land of Agustín Codazzi, Colombia, to your bag — traceable every step of the way",
     originCta: "Explore the origin",
+    coffeeOfColombia: "Coffee from Colombia",
+    coffeeOfColombiaAlt: "Official Café de Colombia logo with ®*",
     benefits: [
       {
         n: "✓",
@@ -52,6 +57,8 @@ const SEASONAL_COPY = {
     shopCta: "Prueba la temporada",
     traceability: "De las tierras de Agustín Codazzi, en Colombia, a tu bolsa — trazable en cada paso",
     originCta: "Descubre el origen",
+    coffeeOfColombia: "Café de Colombia",
+    coffeeOfColombiaAlt: "Logo oficial de Café de Colombia, con ®*",
     benefits: [
       {
         n: "✓",
@@ -192,6 +199,14 @@ const CSS = `
 }
 .benefit-title { margin:0; font-family:${F_BITTER}; font-weight:800; font-size:18px; color:${INK}; }
 .benefit-body { margin:6px 0 0; font-family:${F_KARLA}; font-size:14.5px; line-height:1.5; color:${BODY}; }
+.seasonal-benefits--four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.benefit--coffee-mark { min-width:0; display:block; }
+.coffee-mark-heading { display:flex; align-items:center; gap:10px; }
+.coffee-mark-heading img { display:block; width:66px; height:auto; flex:none; }
+.coffee-mark-heading .benefit-title { overflow-wrap:anywhere; }
+.coffee-mark-note { margin:12px 0 0; font:400 11px/1.45 Helvetica,Arial,sans-serif; }
+@media (max-width:970px) { .seasonal-benefits--four { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:490px) { .seasonal-benefits--four { grid-template-columns:minmax(0,1fr); } }
 
 .seasonal-cta-wrap { margin-top:clamp(26px,3vw,36px); text-align:center; }
 .seasonal-cta {
@@ -262,7 +277,7 @@ export default async function SeasonalClosing() {
           {copy.traceability}
         </h2>
 
-        <div className="seasonal-benefits">
+        <div className="seasonal-benefits seasonal-benefits--four">
           {benefits.map((b) => (
             <div key={b.title} className="benefit">
               <span
@@ -278,6 +293,13 @@ export default async function SeasonalClosing() {
               </div>
             </div>
           ))}
+          <article className="benefit benefit--coffee-mark">
+            <div className="coffee-mark-heading">
+              <Image src={coffeeOfColombiaMark} alt={copy.coffeeOfColombiaAlt} unoptimized />
+              <h3 className="benefit-title">{copy.coffeeOfColombia}</h3>
+            </div>
+            <p className="coffee-mark-note" lang="en">*Trademark registered by the Colombian Coffee Growers Federation - FoNC</p>
+          </article>
         </div>
 
         <div className="seasonal-cta-wrap">
