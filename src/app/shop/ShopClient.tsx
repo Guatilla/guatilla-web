@@ -183,7 +183,7 @@ export default function ShopClient({
       `}</style>
       <header className="shop-db__hero">
         <div className="container-page">
-          <span className="shop-db__eyebrow">{copy.eyebrow} · {listings.length}</span>
+          <span className="shop-db__eyebrow">{copy.eyebrow}</span>
           <h1>{copy.title}</h1>
           <p>{copy.lead}</p>
         </div>
