@@ -157,6 +157,17 @@
   font-weight: 700;
 }
 
+.history .chronicle {
+  margin-top: 1rem;
+}
+
+.chronicleLinks {
+  margin: .4rem 0 0;
+  padding-inline-start: 1.25rem;
+  font-size: .93rem;
+  line-height: 1.5;
+}
+
 .sources {
   margin-top: 1.3rem;
   font-size: .93rem;
@@ -224,6 +235,10 @@
   border-top: 1px solid rgb(14 41 81 / .2);
 }
 
+.stage[id] {
+  scroll-margin-block-start: 6rem;
+}
+
 .stage:last-child {
   padding-bottom: 0;
 }
@@ -279,6 +294,12 @@
   background: var(--brand-navy);
 }
 
+.routeMedia {
+  max-width: 42rem;
+  margin: clamp(1.25rem, 4vw, 2.5rem) auto 0;
+  scroll-margin-block-start: 6rem;
+}
+
 .routeFlow,
 .exportOptions {
   list-style: none;
@@ -332,6 +353,13 @@
   .heroGrid,
   .territory {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 651px) {
+  .stageMedia:has(> :nth-child(3)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
