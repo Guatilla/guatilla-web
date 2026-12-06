@@ -2,6 +2,7 @@ import { getPublishedCatalog } from "@/lib/catalog";
 import { getRequestLocale } from "@/i18n/server";
 import type { StorefrontCatalogProduct } from "@/types/catalog";
 import ShopClient from "./ShopClient";
+import UpcomingLots from "@/components/shop/UpcomingLots";
 
 export const dynamic = "force-dynamic";
 
@@ -34,5 +35,11 @@ export default async function ShopPage() {
     catalogUnavailable = true;
   }
 
-  return <ShopClient products={products} catalogUnavailable={catalogUnavailable} />;
+  const locale = await getRequestLocale();
+  return (
+    <>
+      <ShopClient products={products} catalogUnavailable={catalogUnavailable} />
+      <UpcomingLots locale={locale} />
+    </>
+  );
 }
