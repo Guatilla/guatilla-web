@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getRequestLocale } from "@/i18n/server";
-import { cafenlaceSource, getOriginCopy, originChronicles, type OriginMediaName, type OriginStageName } from "./copy";
+import { cafenlaceSource, getOriginCopy, type OriginMediaName, type OriginStageName } from "./copy";
 import styles from "./page.module.css";
 
 const assets = "/assets/origen";
@@ -124,12 +124,6 @@ export default async function OrigenPage() {
               <blockquote><p>{text.personalNote}</p></blockquote>
               <figcaption>Wilkins Ruiz · Guatilla AS</figcaption>
             </figure>
-            <p className={styles.chronicle}>{text.chronicle}</p>
-            <ul className={styles.chronicleLinks}>
-              {originChronicles.map(({ href, title }) => (
-                <li key={href}><a href={href} hrefLang="es" lang="es">{title}</a></li>
-              ))}
-            </ul>
           </div>
           <details className={styles.sources}>
             <summary>{text.sourceLabel}</summary>

@@ -7,17 +7,8 @@ const sources = [
   "https://www.comisiondelaverdad.co/sites/default/files/2022-08/04_Casos_Ind%C3%ADgenas-pdf-9.4MB.pdf#page=240",
   "https://agustincesar.micolombiadigital.gov.co/sites/agustincesar/content/files/000025/1203_plan-de-dessarrollo-codazzi-con-futuro.pdf#page=64",
   "https://cesar-guajira-bolivar.federaciondecafeteros.org/comite-de-cafeteros-del-cesar-la-guajira-y-bolivar/",
-] as const;
-
-export const originChronicles = [
-  {
-    title: "Entre la compensación, las montañas y la preocupación",
-    href: "https://diegoaosorio.substack.com/p/entre-la-compensacion-las-montanas",
-  },
-  {
-    title: "Serranía del Perijá, una montaña, muchos mapas",
-    href: "https://diegoaosorio.substack.com/p/serrania-del-perija-una-montana-muchos",
-  },
+  "https://www.finagro.com.co/noticias/caficultura-colombiana-tiene-abonado-camino-paz",
+  "https://diegoaosorio.substack.com/p/serrania-del-perija-una-montana-muchos",
 ] as const;
 
 export const cafenlaceSource = "https://valle.federaciondecafeteros.org/cafenlace/";
@@ -43,7 +34,6 @@ type OriginCopy = {
   history: string;
   culture: string;
   personalNote: string;
-  chronicle: string;
   statistics: {
     heading: string;
     production: string;
@@ -53,7 +43,7 @@ type OriginCopy = {
     note: string;
   };
   sourceLabel: string;
-  sourceNames: readonly [string, string, string, string, string, string];
+  sourceNames: readonly [string, string, string, string, string, string, string, string];
   process: string;
   stages: Record<OriginStageName, readonly [heading: string, description: string]>;
   media: Record<OriginMediaName, string>;
@@ -77,9 +67,8 @@ const copy: Record<Locale, OriginCopy> = {
     territory: "El café en Agustín Codazzi",
     cultivation: "Agustín Codazzi está en el departamento del Cesar, al norte de Colombia, junto a la Serranía del Perijá, en la frontera con Venezuela. En las fincas revisadas se cultiva café arábica de variedades Castillo, Caturra, Cenicafé 1 y Tabi. Hay parcelas al sol y otras en semisombra junto a árboles, plátano o aguacate.",
     history: "Memoria de la Serranía",
-    culture: "En la Serranía del Perijá, la historia rural de Agustín Codazzi se ha tejido entre comunidades campesinas, afrocolombianas e indígenas, entre ellas el pueblo Yukpa, y familias que llegaron de otras regiones. El Comité de Cafeteros sitúa parte del arraigo del café en la Serranía en los años cuarenta, con la llegada de familias campesinas del interior de Colombia. El conflicto armado y el despojo de tierras dejaron huella en el municipio, incluso en la parcelación El Platanal. Las organizaciones campesinas de Codazzi siguen trabajando para que la agricultura tenga futuro en la Serranía y en el valle del río Cesar. En nuestra red, la cosecha y el cuidado de los cafetales siguen reuniendo a familias y vecinos.",
+    culture: "La vida en la Serranía del Perijá tomó forma con el trabajo de comunidades campesinas, afrocolombianas e indígenas, entre ellas el pueblo Yukpa, y de familias que llegaron de otras regiones. El conflicto armado y el despojo marcaron a Agustín Codazzi. Con el apoyo de sus vecinos, familias caficultoras sostuvieron sus fincas, cuidaron sus cafetales y volvieron a sembrar donde fue posible. De ese trabajo nace el café que compartimos.",
     personalNote: "Viví en la vereda 7 de Agosto, en la Serranía del Perijá. Conozco de primera mano lo que cuesta sacar adelante un cafetal. Yo preparé y regué los almácigos de los que hoy sale el café que exporta mi hermano Stevenson.",
-    chronicle: "En su crónica sobre la compensación ambiental, Diego Armando Osorio Ortíz narra cómo varias familias le mostraron los manantiales y caños que habían cuidado durante años. También cuenta el esfuerzo de trabajar una finca y seguir viviendo de ella. En otra crónica, recuerda la ayuda entre vecinos y el cuidado de la montaña que conoció en Siete de Agosto.",
     statistics: {
       heading: "Caficultura del municipio en 2025",
       production: "3,93 millones de kg",
@@ -89,7 +78,7 @@ const copy: Record<Locale, OriginCopy> = {
       note: "Agustín Codazzi registró el mayor volumen municipal del Cesar en esta serie. Cifras redondeadas de la EVA 2025 de la UPRA.",
     },
     sourceLabel: "Fuentes sobre el territorio",
-    sourceNames: ["UPRA · EVA 2025", "Agencia Nacional de Tierras", "Centro Nacional de Memoria Histórica", "Comisión de la Verdad", "Plan municipal de Agustín Codazzi", "Comité de Cafeteros del Cesar, La Guajira y Bolívar"],
+    sourceNames: ["UPRA · EVA 2025", "Agencia Nacional de Tierras", "Centro Nacional de Memoria Histórica", "Comisión de la Verdad", "Plan municipal de Agustín Codazzi", "Comité de Cafeteros del Cesar, La Guajira y Bolívar", "Finagro · Familias que volvieron a cultivar café", "Serranía del Perijá, una montaña, muchos mapas"],
     process: "De la semilla al grano verde",
     stages: {
       "seed-selection": ["Selección de semillas", "Antes de preparar el almácigo, se eligen las semillas de siembra y se identifica la variedad por el nombre que figura en cada sobre."],
@@ -142,9 +131,8 @@ const copy: Record<Locale, OriginCopy> = {
     territory: "Kaffedyrking i Agustín Codazzi",
     cultivation: "Agustín Codazzi ligger i departementet Cesar nord i Colombia, ved fjellkjeden Serranía del Perijá på grensen til Venezuela. På gårdene vi har sett nærmere på, dyrkes arabicavariantene Castillo, Caturra, Cenicafé 1 og Tabi. Noen felt ligger i full sol, andre i halvskygge ved trær, kokebananplanter eller avokadotrær.",
     history: "Fjellenes historie",
-    culture: "Bygdehistorien i Agustín Codazzi er formet av bondesamfunn, afrocolombianske samfunn, urfolk som yukpaene og familier som har flyttet til Serranía del Perijá fra andre regioner. Ifølge kaffeforbundets regionale komité fikk kaffen fastere fotfeste i fjellene på 1940-tallet, da bondefamilier kom fra det indre av Colombia. Væpnet konflikt og tap av jord har satt spor i kommunen, blant annet i jordbruksområdet El Platanal. Bondeorganisasjoner i Codazzi arbeider for en framtid for landbruket i fjellene og i dalen langs elva Cesar. I nettverket vårt samler innhøstingen og stellet av kaffetrærne fortsatt familier og naboer.",
+    culture: "Livet i Serranía del Perijá er formet av bondesamfunn, afrocolombianske samfunn, urfolk som yukpaene og familier som kom fra andre regioner. Væpnet konflikt og tap av jord satte spor i Agustín Codazzi. Med støtte fra naboer holdt kaffedyrkende familier gårdene i drift, stelte kaffetrærne og plantet på nytt der de kunne. Kaffen vi deler, har røtter i det arbeidet.",
     personalNote: "Jeg bodde i grenda 7 de Agosto i Serranía del Perijá. Jeg vet av egen erfaring hvor mye arbeid det ligger i å dyrke kaffe. Jeg gjorde klar planteskolen og vannet de små kaffeplantene. Trærne som vokste fram der, gir kaffen som broren min Stevenson eksporterer i dag.",
-    chronicle: "I kronikken sin om miljøkompensasjon forteller Diego Armando Osorio Ortíz hvordan flere familier viste ham kildene og bekkene de hadde tatt vare på i årevis. Han beskriver også arbeidet som kreves for å drive en gård og fortsette å leve av den. I en annen kronikk skriver han om hvordan naboene hjalp hverandre og tok vare på fjellene i Siete de Agosto.",
     statistics: {
       heading: "Kaffedyrking i kommunen i 2025",
       production: "3,93 millioner kg",
@@ -154,7 +142,7 @@ const copy: Record<Locale, OriginCopy> = {
       note: "Agustín Codazzi hadde den største produksjonen blant kommunene i Cesar i denne serien. Avrundede tall fra UPRA, EVA 2025.",
     },
     sourceLabel: "Kilder om området",
-    sourceNames: ["UPRA · EVA 2025", "Colombias nasjonale jordbyrå", "Colombias senter for historisk minne", "Sannhetskommisjonen", "Kommuneplanen for Agustín Codazzi", "Den regionale kaffekomiteen"],
+    sourceNames: ["UPRA · EVA 2025", "Colombias nasjonale jordbyrå", "Colombias senter for historisk minne", "Sannhetskommisjonen", "Kommuneplanen for Agustín Codazzi", "Den regionale kaffekomiteen", "Finagro · Familier som vendte tilbake til kaffedyrking", "Serranía del Perijá, una montaña, muchos mapas"],
     process: "Fra frø til grønn kaffebønne",
     stages: {
       "seed-selection": ["Valg av såfrø", "Før planteskolen klargjøres, velges frøene som skal sås. Navnet på hver pose viser hvilken sort den er merket med."],
@@ -207,9 +195,8 @@ const copy: Record<Locale, OriginCopy> = {
     territory: "Coffee growing in Agustín Codazzi",
     cultivation: "Agustín Codazzi is in the department of Cesar in northern Colombia, beside the Serranía del Perijá mountain range on the Venezuelan border. The Arabica varieties documented on the farms include Castillo, Caturra, Cenicafé 1 and Tabi. Some plots grow in full sun, others in partial shade near trees, plantains or avocados.",
     history: "The history of the mountains",
-    culture: "Rural Agustín Codazzi has been shaped by farming communities, Afro-Colombian and Indigenous communities including the Yukpa people, and families who moved to the Serranía del Perijá from elsewhere. The regional Coffee Growers Committee traces part of the spread of coffee growing in these mountains to the 1940s, when farming families arrived from Colombia’s interior. Armed conflict and land dispossession left their mark on the municipality, including the farming settlement of El Platanal. Farming organisations in Codazzi are working to secure a future for agriculture in the mountains and the Cesar River valley. In our network, harvesting and tending the coffee trees still bring families and neighbours together.",
+    culture: "Life in the Serranía del Perijá was shaped by farming, Afro-Colombian and Indigenous communities, including the Yukpa people, and by families who arrived from other regions. Armed conflict and land dispossession left their mark on Agustín Codazzi. With support from neighbours, coffee-growing families kept their farms going, cared for their coffee trees and replanted where they could. The coffee we share has its roots in that work.",
     personalNote: "I lived in 7 de Agosto, a rural community in the Serranía del Perijá. I know firsthand how much work goes into growing coffee. I set up the nursery and watered the seedlings. The trees that grew from those seedlings produce the coffee my brother Stevenson exports today.",
-    chronicle: "In his chronicle on environmental compensation, Diego Armando Osorio Ortíz describes how families showed him the springs and streams they had cared for over the years. He also describes the work it takes to run a farm and continue to make a living from it. In another chronicle, he recalls how neighbours helped one another and cared for the mountains in Siete de Agosto.",
     statistics: {
       heading: "Coffee growing in the municipality in 2025",
       production: "3.93 million kg",
@@ -219,7 +206,7 @@ const copy: Record<Locale, OriginCopy> = {
       note: "Agustín Codazzi recorded the highest municipal volume in Cesar in this series. Figures rounded from UPRA’s 2025 Municipal Agricultural Assessments.",
     },
     sourceLabel: "Sources on the region",
-    sourceNames: ["UPRA · EVA 2025", "Colombian National Land Agency", "National Centre for Historical Memory", "Truth Commission", "Agustín Codazzi municipal plan", "Regional Coffee Growers Committee"],
+    sourceNames: ["UPRA · EVA 2025", "Colombian National Land Agency", "National Centre for Historical Memory", "Truth Commission", "Agustín Codazzi municipal plan", "Regional Coffee Growers Committee", "Finagro · Families who returned to coffee growing", "Serranía del Perijá, una montaña, muchos mapas"],
     process: "From seed to green coffee",
     stages: {
       "seed-selection": ["Seed selection", "Before preparing the nursery, the seeds for sowing are selected and the variety is identified by the name printed on each packet."],
