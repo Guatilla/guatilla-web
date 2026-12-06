@@ -42,7 +42,9 @@ export default function UpcomingLots({ locale }: { locale: Locale }) {
                   {copy.lot} {lot.id} · {copy.status}
                 </p>
                 <h3 className="mt-1 font-heading text-xl font-bold">Finca {lot.farm} · {formatLotArea(lot, locale)}</h3>
+                {lot.producerName && <p className="mt-1 text-sm font-semibold">{lot.producerName}</p>}
                 <p className="mt-1 text-sm">{formatLotRegion(lot, locale)}</p>
+                <p className="mt-1 text-sm">{copy.greenWeight}</p>
                 <LocalizedLink
                   href={"/shop/lotes/" + lot.id}
                   aria-label={copy.open + " " + lot.id}

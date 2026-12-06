@@ -1,8 +1,6 @@
 import type { UpcomingCoffeeLot } from "@/data/upcomingCoffeeLots";
 import type { Locale } from "@/i18n/config";
 
-export const cafenlaceUrl = "https://federaciondecafeteros.org/cafenlace/";
-
 export const upcomingCoffeeCopy = {
   no: {
     eyebrow: "Rett fra opprinnelsen",
@@ -26,11 +24,19 @@ export const upcomingCoffeeCopy = {
     december: "Desember 2026",
     arrival: "Anslått ankomst",
     lateDecember: "Slutten av desember 2026",
-    pending: "Fraktbrev og mottak er ennå ikke bekreftet.",
+    pending: "Fraktbrev og mottak i Norge er ennå ikke bekreftet.",
+    plannedWeight: "Planlagt nettovekt ved forsendelse",
+    greenWeight: "25 kg netto grønn kaffe",
+    weightSource: "Cafenlace bekreftet planlagt vekt for dette partiet 2. desember 2026.",
+    plots: "Dyrkingsfelt registrert i SICA",
+    plot: "Felt",
+    variety: "Sort",
+    elevation: "Høyde (moh.)",
+    otherVarieties: "Andre sorter (ikke spesifisert i SICA)",
+    plotNote: "Tabellen viser dyrkingsfeltene på gården. Hvilke felt kaffen i dette eksportpartiet kommer fra, er ennå ikke bekreftet.",
     sources: "Dokumentasjon og eksport",
     farmSource: "Opprinnelse og dyrking er dokumentert i gårdsregistrene i Sistema de Información Cafetera (SICA).",
     shippingSource: "Eksporten er planlagt gjennom Cafenlace, eksporttjenesten til Colombias nasjonale kaffedyrkerforbund (FNC), med logistikkstøtte fra Almacafé.",
-    institution: "Cafenlace hos kaffedyrkerforbundet",
   },
   en: {
     eyebrow: "Direct from origin",
@@ -55,10 +61,18 @@ export const upcomingCoffeeCopy = {
     arrival: "Estimated arrival",
     lateDecember: "Late December 2026",
     pending: "The waybill and receipt in Norway are still pending.",
+    plannedWeight: "Planned shipment weight",
+    greenWeight: "25 kg net of green coffee",
+    weightSource: "Cafenlace confirmed the planned weight for this lot on 2 December 2026.",
+    plots: "Cultivation plots recorded in SICA",
+    plot: "Plot",
+    variety: "Variety",
+    elevation: "Elevation (m a.s.l.)",
+    otherVarieties: "Other varieties (unspecified in SICA)",
+    plotNote: "The table describes cultivation plots on the farm. Which plots supplied the coffee in this export lot has yet to be verified.",
     sources: "Documentation and export",
     farmSource: "Origin and crops are documented in farm records from the Sistema de Información Cafetera (SICA).",
     shippingSource: "Export is planned through Cafenlace, the export service of the Colombian Coffee Growers Federation (FNC), with logistics support from Almacafé.",
-    institution: "Cafenlace at the Colombian Coffee Growers Federation",
   },
   es: {
     eyebrow: "Directo del origen",
@@ -83,10 +97,18 @@ export const upcomingCoffeeCopy = {
     arrival: "Llegada estimada",
     lateDecember: "Finales de diciembre de 2026",
     pending: "La guía y la recepción en Noruega siguen pendientes.",
+    plannedWeight: "Peso previsto del envío",
+    greenWeight: "25 kg netos de café verde",
+    weightSource: "Cafenlace confirmó el peso previsto de este lote el 2 de diciembre de 2026.",
+    plots: "Parcelas de cultivo registradas en el SICA",
+    plot: "Parcela",
+    variety: "Variedad",
+    elevation: "Altitud (m s. n. m.)",
+    otherVarieties: "Otras variedades (sin desglose en el SICA)",
+    plotNote: "La tabla describe las parcelas cultivadas de la finca. Falta verificar cuáles aportaron el café de este lote comercial.",
     sources: "Documentación y exportación",
     farmSource: "Origen y cultivos documentados con las fichas de finca del Sistema de Información Cafetera (SICA).",
     shippingSource: "Exportación prevista a través de Cafenlace, el servicio de exportación de la Federación Nacional de Cafeteros de Colombia, con apoyo logístico de Almacafé.",
-    institution: "Cafenlace en la Federación Nacional de Cafeteros",
   },
 } as const;
 

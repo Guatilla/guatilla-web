@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import LocalizedLink from "@/components/LocalizedLink";
 import { UpcomingLotPhoto } from "@/components/shop/UpcomingLots";
 import { getUpcomingCoffeeLot } from "@/data/upcomingCoffeeLots";
-import { cafenlaceUrl, formatLotArea, formatLotRegion, upcomingCoffeeCopy } from "@/i18n/upcomingCoffeeLots";
+import { formatLotArea, formatLotRegion, upcomingCoffeeCopy } from "@/i18n/upcomingCoffeeLots";
 import { getRequestLocale } from "@/i18n/server";
 
 type LotPageProps = { params: Promise<{ id: string }> };
@@ -27,6 +27,7 @@ export default async function UpcomingLotPage({ params }: LotPageProps) {
   const locale = await getRequestLocale();
   const copy = upcomingCoffeeCopy[locale];
   const shipment = [
+    [copy.plannedWeight, copy.greenWeight],
     [copy.process, copy.washed],
     [copy.departure, copy.december],
     [copy.arrival, copy.lateDecember],
@@ -45,6 +46,7 @@ export default async function UpcomingLotPage({ params }: LotPageProps) {
           <h1 className="mt-2 font-heading text-3xl font-bold leading-tight sm:text-5xl">
             Finca {lot.farm} · {formatLotArea(lot, locale)}
           </h1>
+          {lot.producerName && <p className="mt-2 text-base font-semibold">{lot.producerName}</p>}
           <p className="mt-2 text-base">{formatLotRegion(lot, locale)}</p>
         </header>
 
@@ -61,6 +63,26 @@ export default async function UpcomingLotPage({ params }: LotPageProps) {
               ))}
             </ul>
             <p className="mt-3 text-sm leading-relaxed">{copy.varietyNote}</p>
+            <h3 id="cultivation-plots-title" className="mt-5 font-heading text-lg font-bold">{copy.plots}</h3>
+            <p className="mt-2 text-sm leading-relaxed">{copy.plotNote}</p>
+            <table aria-labelledby="cultivation-plots-title" className="mt-3 w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-brand-coffee/40">
+                  <th scope="col" className="py-2 pr-2 text-left">{copy.plot}</th>
+                  <th scope="col" className="py-2 pr-2 text-left">{copy.variety}</th>
+                  <th scope="col" className="py-2 text-right">{copy.elevation}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lot.cultivationPlots.map(([ordinal, variety, elevationMetres]) => (
+                  <tr key={ordinal} className="border-b border-brand-coffee/20">
+                    <th scope="row" className="py-2 pr-2 text-left font-semibold">{ordinal}</th>
+                    <td className="py-2 pr-2">{variety ?? copy.otherVarieties}</td>
+                    <td className="py-2 text-right tabular-nums">{elevationMetres}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </section>
 
           <section aria-labelledby="shipment-title" className="border border-brand-coffee bg-brand-cream p-5 sm:p-6">
@@ -73,16 +95,13 @@ export default async function UpcomingLotPage({ params }: LotPageProps) {
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-sm leading-relaxed">{copy.pending} {copy.unavailable}</p>
+            <p className="mt-4 text-sm leading-relaxed">{copy.weightSource} {copy.pending} {copy.unavailable}</p>
           </section>
 
           <section aria-labelledby="sources-title" className="border border-brand-coffee bg-brand-cream p-5 sm:p-6">
             <h2 id="sources-title" className="font-heading text-2xl font-bold">{copy.sources}</h2>
             <p className="mt-3 text-sm leading-relaxed">{copy.farmSource}</p>
             <p className="mt-3 text-sm leading-relaxed">{copy.shippingSource}</p>
-            <a href={cafenlaceUrl} className="mt-3 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">
-              {copy.institution}
-            </a>
           </section>
         </div>
       </article>
