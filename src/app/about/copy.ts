@@ -13,7 +13,7 @@ export const ABOUT_COPY = {
       "El Sol de Perijá ferdig og opplyst."
     ],
     windowTitle: "Et vindu mot Perijá fra Norge",
-    windowBody: "Etter at Wilkins Ruiz ble fordrevet, fant vi en ny måte å dele stedet vi kommer fra. Fra Stavanger er Kaffe Guatilla vinduet vårt mot Perijá. Med kaffen som dyrkes der, bringer vi litt av fjellene til Norge.",
+    windowBody: "Etter at familien vår ble fordrevet, fant vi en ny måte å dele stedet vi kommer fra. Fra Stavanger er Kaffe Guatilla vinduet vårt mot Perijá. Med kaffen som dyrkes der, bringer vi litt av fjellene til Norge.",
     packagingTitle: "Mønstrene på kaffeposene",
     packagingBody: "Ringen fra utsiktspunktet ble symbolet til Kaffe Guatilla. Langs kantene på posene har vi tatt med to minner, lappeteppene fra familiene våre og vallenato-tradisjonen i Cesar.",
     textures: [
@@ -67,7 +67,7 @@ export const ABOUT_COPY = {
       "El Sol de Perijá complete and lit up."
     ],
     windowTitle: "A window onto Perijá from Norway",
-    windowBody: "After Wilkins Ruiz was displaced, we found another way to share the place we come from. From Stavanger, Kaffe Guatilla is our window onto Perijá. Coffee grown there brings a little of the mountains to Norway.",
+    windowBody: "After our family was displaced, we found another way to share the place we come from. From Stavanger, Kaffe Guatilla is our window onto Perijá. Coffee grown there brings a little of the mountains to Norway.",
     packagingTitle: "The textures on our coffee bags",
     packagingBody: "The ring from the viewpoint became the Kaffe Guatilla symbol. The borders of our bags draw on two memories, our families’ patchwork quilts and the vallenato traditions of Cesar.",
     textures: [
@@ -121,7 +121,7 @@ export const ABOUT_COPY = {
       "El Sol de Perijá, terminado e iluminado."
     ],
     windowTitle: "Una ventana hacia Noruega",
-    windowBody: "Después del desplazamiento de Wilkins Ruiz, encontramos otra forma de compartir la Serranía. Desde Stavanger, Kaffe Guatilla es nuestra ventana al Perijá. Con el café que se cultiva allí, acercamos la Serranía a quienes viven en Noruega.",
+    windowBody: "Después del desplazamiento de nuestra familia, encontramos otra forma de compartir la Serranía. Desde Stavanger, Kaffe Guatilla es nuestra ventana al Perijá. Con el café que se cultiva allí, acercamos la Serranía a quienes viven en Noruega.",
     packagingTitle: "Las texturas de nuestras bolsas",
     packagingBody: "Llevamos el aro del mirador al símbolo de Kaffe Guatilla. En las franjas de las bolsas recogimos dos recuerdos, las colchas de nuestras familias y el folclor vallenato del Cesar.",
     textures: [
