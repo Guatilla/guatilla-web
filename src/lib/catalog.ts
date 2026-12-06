@@ -41,7 +41,7 @@ function toStorefrontProduct(
     weightGrams: variant.weightGrams,
     priceOre: variant.priceOre,
     currency: "NOK" as const,
-    image: resolveCatalogVariantImage(product.images, variant, product.slug),
+    image: resolveCatalogVariantImage(product.images, variant),
     inStock: variant.inventory > 0,
   }));
 
@@ -124,7 +124,7 @@ export async function getStorefrontCartLines(
     weightGrams: variant.weightGrams,
     priceOre: variant.priceOre,
     currency: "NOK",
-    image: resolveCatalogVariantImage(variant.product.images, variant, variant.product.slug),
+    image: resolveCatalogVariantImage(variant.product.images, variant),
     inStock: variant.inventory >= (requestedQuantity.get(variant.id) ?? 1),
   }));
 }

@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "./LocalizedLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, Search } from "lucide-react";
+import { Menu, Search, ChevronRight } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { NAV_LINKS, SITE_ROUTES } from "@/lib/routes";
+import { SITE_ROUTES } from "@/lib/routes";
 import { useCart } from "./CartProvider";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { SHARED_COPY } from "@/i18n/copy";
@@ -78,7 +78,30 @@ export default function Navbar() {
   const pathname = usePathname();
   const pathnameWithoutLocale = stripLocaleFromPathname(pathname);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const navItems = [
+    { href: "/kaffe", label: copy.nav.coffee },
+    { href: "/shop", label: copy.nav.shop, hasMenu: true },
+    { href: "/origen", label: copy.nav.origin },
+    { href: "/about", label: copy.nav.about },
+  ];
+  const shopMenu = [
+    {
+      heading: copy.shopMenu.byQuality,
+      links: [
+        { label: copy.shopMenu.mountain, href: "/shop" },
+        { label: copy.shopMenu.special, href: "/shop" },
+      ],
+    },
+    {
+      heading: copy.shopMenu.byFormat,
+      links: [
+        { label: copy.shopMenu.wholeBean, href: "/shop" },
+        { label: copy.shopMenu.ground, href: "/shop" },
+      ],
+    },
+  ];
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? "hidden" : "unset";
@@ -98,7 +121,10 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 bg-brand-cream">
+      <nav
+        className="sticky top-0 z-50 bg-brand-cream"
+        onMouseLeave={() => setIsMenuOpen(false)}
+      >
         {/* 1) announcement bar */}
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5 bg-brand-coffee px-4 py-2.5 text-center text-brand-cream sm:gap-x-[26px]">
           <span className="text-[10.5px] font-bold uppercase tracking-[0.16em]">
@@ -124,6 +150,7 @@ export default function Navbar() {
           {/* logo */}
           <Link
             href={SITE_ROUTES.home}
+            onMouseEnter={() => setIsMenuOpen(false)}
             aria-label={copy.accessibility.homeLink + " · Kaffe Guatilla"}
             className={`flex shrink-0 items-center ${FOCUS_RING}`}
           >
@@ -135,7 +162,7 @@ export default function Navbar() {
 
           {/* center: links */}
           <div className="hidden items-center gap-1.5 lg:flex">
-            {NAV_LINKS.map((item) => {
+            {navItems.map((item) => {
               const active =
                 pathnameWithoutLocale === item.href ||
                 pathnameWithoutLocale.startsWith(`${item.href}/`);
@@ -144,9 +171,20 @@ export default function Navbar() {
                   ? "-rotate-1 bg-brand-coffee text-brand-cream"
                   : "text-brand-coffee hover:bg-brand-gold hover:text-brand-coffee"
               }`;
-              return (
-                <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={cls}>
-                  {copy.nav[item.labelKey]}
+              return item.hasMenu ? (
+                <div key={item.label} onMouseEnter={() => setIsMenuOpen(true)}>
+                  <Link href={item.href} className={cls}>
+                    {item.label}
+                  </Link>
+                </div>
+              ) : (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onMouseEnter={() => setIsMenuOpen(false)}
+                  className={cls}
+                >
+                  {item.label}
                 </Link>
               );
             })}
@@ -173,6 +211,57 @@ export default function Navbar() {
             <CartButton count={cartCount} />
           </div>
         </div>
+
+        {/* desktop: butikk mega-menu */}
+        {isMenuOpen && (
+          <div className="absolute inset-x-0 top-full z-50 hidden border-t-[3px] border-dashed border-brand-coffee/30 bg-brand-cream pb-8 pt-6 lg:block">
+            <div className="container-frame lg:flex lg:gap-9">
+              <div className="flex flex-1 gap-12">
+                {shopMenu.map((col) => (
+                  <div key={col.heading}>
+                    <p className="mb-3.5 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-coffee/45">
+                      {col.heading}
+                    </p>
+                    <div className="flex flex-col gap-2.5">
+                      {col.links.map((l) => (
+                        <Link
+                          key={l.label}
+                          href={l.href}
+                          onClick={() => setIsMenuOpen(false)}
+                          className={`text-[13px] font-medium text-brand-coffee transition-colors hover:text-brand-terracotta ${FOCUS_RING}`}
+                        >
+                          {l.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <Link
+                href="/shop"
+                onClick={() => setIsMenuOpen(false)}
+                className={`flex min-h-[170px] w-[320px] shrink-0 -rotate-1 flex-col justify-between border-[1.5px] border-dashed border-white/60 bg-brand-coffee px-[22px] py-5 text-brand-cream ${FOCUS_RING}`}
+              >
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold">
+                    {copy.shopMenu.new}
+                  </span>
+                  <h3 className="mt-2 font-heading text-[22px] font-bold">
+                    {copy.shopMenu.product}
+                  </h3>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-brand-cream/80">
+                    {copy.shopMenu.description}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em]">
+                  {copy.shopMenu.cta}
+                  <ChevronRight size={14} strokeWidth={2.4} />
+                </span>
+              </Link>
+            </div>
+          </div>
+        )}
 
         {/* 3) textile band from the packaging identity */}
         <div className="brand-textile-band h-4 w-full" aria-hidden="true" />

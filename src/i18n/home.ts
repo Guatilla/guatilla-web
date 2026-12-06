@@ -8,7 +8,7 @@ export const HOME_COPY = {
     heroEmphasis: "egne",
     heroAfter: "fjell i Colombia til din kopp i Norge",
     heroBody:
-      "Familien vår og naboene våre dyrker kaffen i Agustín Codazzi, i departementet Cesar nord i Colombia, ved fjellkjeden Serranía del Perijá på grensen mot Venezuela. Brent i Stavanger.",
+      "Spesialkaffe dyrket av familien vår i Serranía del Perijá og brent i små partier i Stavanger. Direkte handel og full sporbarhet.",
     primaryCta: "Utforsk kaffen vår",
     secondaryCta: "Slik jobber vi",
     farmsTitle: "Våre familiegårder",
@@ -29,7 +29,7 @@ export const HOME_COPY = {
     heroEmphasis: "own",
     heroAfter: "mountains in Colombia to your cup in Norway",
     heroBody:
-      "Our family and neighbours grow this coffee in Agustín Codazzi, in the Cesar department of northern Colombia, near the Serranía del Perijá mountains on the border with Venezuela. Roasted in Stavanger.",
+      "Specialty coffee grown by our family in Serranía del Perijá and roasted in small batches in Stavanger. Direct trade and full traceability.",
     primaryCta: "Explore our coffee",
     secondaryCta: "How we work",
     farmsTitle: "Our family farms",
@@ -92,7 +92,7 @@ export const HOME_COPY = {
     heroEmphasis: "propias",
     heroAfter: "montañas en Colombia a tu taza en Noruega",
     heroBody:
-      "Café cultivado por nuestra familia y vecinos en Agustín Codazzi, en el departamento del Cesar, al norte de Colombia, junto a la Serranía del Perijá, cordillera fronteriza con Venezuela. Tostado en Stavanger.",
+      "Café de especialidad cultivado por nuestra familia en la Serranía del Perijá y tostado en pequeños lotes en Stavanger. Comercio directo y trazabilidad total.",
     primaryCta: "Descubre nuestro café",
     secondaryCta: "Así trabajamos",
     farmsTitle: "Nuestras fincas familiares",

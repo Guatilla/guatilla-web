@@ -1,8 +1,8 @@
 export const NAV_LINKS = [
-  { href: "/shop", labelKey: "shop" },
-  { href: "/origen", labelKey: "origin" },
-  { href: "/about", labelKey: "about" },
-] as const;
+  { href: "/shop", label: "Butikk" },
+  { href: "/origen", label: "Opprinnelse" },
+  { href: "/about", label: "Om oss" },
+];
 
 export const FOOTER_LINKS = {
   brand: [

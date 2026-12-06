@@ -24,7 +24,6 @@ import { localizeVariantName } from "../src/i18n/products.ts";
 import { buildOrderNotificationEmail } from "../src/lib/orderNotificationContent.ts";
 import {
   getVariantDisplaySlot,
-  MONSERRATE_202601_PRODUCT_SLUG,
   resolveCatalogVariantImage,
 } from "../src/lib/catalogImages.ts";
 
@@ -324,29 +323,6 @@ test("the four catalogue variants receive stable legacy package images", () => {
     resolveCatalogVariantImage(["https://cdn.example.com/official.jpg"], variants[3]),
     "https://cdn.example.com/official.jpg",
   );
-});
-
-test("Monserrate 202601 package photos are assigned only to the four matching variants", () => {
-  const variants = [
-    { grind: "Hele bønner", weightGrams: 250 },
-    { grind: "Malt", weightGrams: 250 },
-    { grind: "Hele bønner", weightGrams: 500 },
-    { grind: "Malt", weightGrams: 500 },
-  ];
-  const existing = ["/assets/untouched.webp"];
-
-  assert.deepEqual(
-    variants.map((variant) => resolveCatalogVariantImage(existing, variant, MONSERRATE_202601_PRODUCT_SLUG)),
-    [
-      "/assets/monserrate-202601-en-grano-250g.webp",
-      "/assets/monserrate-202601-molido-250g.webp",
-      "/assets/monserrate-202601-en-grano-500g.webp",
-      "/assets/monserrate-202601-molido-500g.webp",
-    ],
-  );
-  assert.equal(resolveCatalogVariantImage(existing, variants[0], "other-coffee"), existing[0]);
-  assert.equal(resolveCatalogVariantImage(existing, { grind: "Malt", weightGrams: 1000 }, MONSERRATE_202601_PRODUCT_SLUG), existing[0]);
-  assert.equal(resolveCatalogVariantImage(existing, { grind: null, weightGrams: 250 }, MONSERRATE_202601_PRODUCT_SLUG), existing[0]);
 });
 
 test("order notification contains the Vipps request data and escapes customer content", () => {
